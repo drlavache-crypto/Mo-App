@@ -1,0 +1,2 @@
+vosk-browser (voice/vosk.js) — Ciaran O Reilly — licence Apache-2.0 — https://github.com/ccoreilly/vosk-browser
+Modèle vocal français (voice/model.part*) — vosk-model-small-fr-pguyot-0.3 — licence CC BY-NC-SA 4.0 (usage non commercial). Voir MODELE-LICENCE.md.

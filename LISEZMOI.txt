@@ -1,29 +1,24 @@
-MoApp v1.0.0 — caisse de poche hors ligne pour Morel
-=====================================================
+MoApp v3.0.1 — version finale
+=============================
+Caisse de bar hors ligne : ventes, factures numérotées et scellées, boucle Gérante → Serveuse → Client → Serveuse → Gérante,
+stock, point du soir au patron, dictée vocale optionnelle. Android, iPhone, iPad, PC (Chrome / Edge / Safari).
 
-CONTENU : index.html (l'appli), sw.js (mode hors ligne), manifest.webmanifest + icônes (installation).
-Ne renommez aucun fichier et gardez-les ensemble, au même niveau.
+CONTENU À DÉPOSER À LA RACINE DU DÉPÔT (en gardant le dossier voice/) :
+  index.html  sw.js  manifest.webmanifest  icon-192.png  icon-512.png  icon-maskable-512.png  apple-touch-icon.png
+  voice/vosk.js  voice/model.part0 à model.part4  voice/LICENCES.txt  voice/MODELE-LICENCE.md
+  (le modèle vocal est coupé en 5 morceaux de moins de 10 Mo pour passer par le site GitHub)
 
-1) METTRE EN LIGNE UNE SEULE FOIS (GitHub Pages, gratuit)
-   - github.com (compte drlavache-crypto) → « New repository » → nom : moapp → Public → Create.
-   - « uploading an existing file » → glissez les 8 fichiers (pas le zip, les fichiers) → Commit.
-   - Settings → Pages → Branch : main / (root) → Save.
-   - 1 à 2 minutes plus tard : https://drlavache-crypto.github.io/moapp/
+ENVOI SUR GITHUB EN 4 LOTS (dossiers LOT_1 à LOT_4) : pour chaque lot, Add file → Upload files,
+  glisser TOUT le contenu du dossier LOT (pour les lots 2 à 4 : glisser le dossier « voice »), puis Commit.
 
-2) INSTALLER SUR LE TÉLÉPHONE DE MOREL (un peu de connexion, une seule fois)
-   - Android : ouvrir le lien dans Chrome → menu ⋮ → « Installer l'application ».
-   - iPhone : ouvrir le lien dans Safari → bouton Partager → « Sur l'écran d'accueil ».
-   - L'icône Mo'App apparaît. Ensuite : plus besoin d'internet ni du lien.
-   - Test : couper les données mobiles, ouvrir MoApp → tout doit marcher.
+INSTALLER
+  Android : Chrome → menu ⋮ → Installer l'application.
+  iPhone / iPad : Safari → Partager → Sur l'écran d'accueil.
+  PC : Chrome ou Edge → icône « Installer » dans la barre d'adresse.
 
-3) PREMIÈRE UTILISATION
-   - Plus → Créer un code (gérante). Plus → Nom du bar.
-   - Le prix de chaque produit est demandé la première fois qu'on le touche.
-   - Stock → « Compter » chaque boisson une fois (stock de départ).
-   - Photo d'un produit : appui long sur la tuile → 📷 Photo.
+DICTÉE : Réglages → Dictée vocale → Installer (51 Mo, une seule fois, en wifi). Ensuite hors ligne.
+  Chaque produit a un « nom à l'oral » modifiable (appui long sur le produit).
+ESPACE TECHNIQUE : Réglages → « • • • » en bas → 3 tapotements rapides → code gérante.
 
-4) CHAQUE SOIR : Journée → Clôturer → comptage → rapport au patron → « Faire la sauvegarde du jour ».
-   ATTENTION : ne jamais « effacer les données » de Chrome/Safari sur ce téléphone sans sauvegarde.
-
-MISE À JOUR : remplacer les fichiers sur GitHub en changeant le numéro de version dans sw.js (CACHE)
-et dans index.html (VERSION). Le téléphone prend la nouvelle version à l'ouverture suivante avec internet.
+LICENCE À SURVEILLER : le modèle vocal français actuel est « usage non commercial ». Avant toute VENTE de MoApp,
+remplacer voice/model.part* par un modèle sous licence commerciale (ex. vosk-model-small-fr-0.22, à vérifier).

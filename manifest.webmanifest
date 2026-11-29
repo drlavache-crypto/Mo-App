@@ -1,17 +1,37 @@
 {
-  "name": "MoApp – caisse du bar",
+  "name": "MoApp – caisse, factures & boucle de l'argent",
   "short_name": "MoApp",
-  "description": "Ventes, ardoises des serveuses, stock et clôture de caisse, sans internet.",
+  "description": "Caisse de bar hors ligne : ventes, factures numérotées, boucle gérante-serveuse-client, stock, point du soir, dictée vocale.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#120f0d",
   "theme_color": "#120f0d",
   "lang": "fr",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "business",
+    "finance",
+    "productivity"
   ]
 }

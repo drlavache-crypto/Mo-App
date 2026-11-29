@@ -43,8 +43,8 @@ async function shot(page, name) { if (SHOTS) await page.screenshot({ path: SHOTS
       gui: sb.filter(p => p.grp === 'Guinness').map(p => p.fmt).join(','), eku: sb.filter(p => p.grp === 'Eku Bavaria').map(p => p.fmt).join(',') };
   });
   ok(cat.n === 35 && cat.grp === 17, '17 boissons, 35 formats (' + cat.n + ')');
-  ok(cat.prices === 0, 'aucun prix appliqué d\'office (prix à saisir)');
-  ok(cat.refs === 35, 'prix conseillé SOBEBRA mémorisé pour chaque format');
+  ok(cat.prices === 35, 'les 35 formats ont le prix du catalogue fourni');
+  ok(await page.evaluate(() => S.products.filter(p => p.src === 'sobebra').every(p => p.price === p.ref)), 'prix de vente = prix du catalogue, format par format');
   ok(cat.eau === 0, 'aucune boisson hors catalogue (eaux retirées)');
   ok(cat.ben === '33 cl:350 65 cl:600 Canette 33 cl:500', 'La Béninoise : 33 cl, 65 cl, canette 33 cl');
   ok(cat.gui === '33 cl' && cat.eku === '33 cl', 'Guinness et Eku : un seul format (33 cl), pas de format supposé');
@@ -57,22 +57,20 @@ async function shot(page, name) { if (SHOTS) await page.screenshot({ path: SHOTS
   const fmts = await last(page).locator('.fmb .fl').allTextContents();
   ok(fmts.join('|') === '33 cl|Canette 33 cl|65 cl', 'choix du format : 33 cl, canette, 65 cl (' + fmts.join(', ') + ')');
   await shot(page, '03_choix_format');
+  ok((await last(page).locator('.fmb .fp').allTextContents()).map(x => x.replace(/\s/g, '')).join('|') === '350F|500F|600F', 'prix affichés par format : 350 / 500 / 600 F');
   await last(page).locator('.fmb', { hasText: '65 cl' }).filter({ hasNotText: 'Canette' }).click(); await sleep(150);
-  ok(/Prix conseillé SOBEBRA : 600/.test(await last(page).textContent()), 'premier prix : prix conseillé proposé (600 F)');
-  ok(await last(page).locator('#pp').inputValue() === '', 'prix conseillé non rempli tant que la gérante ne le choisit pas');
-  await clk(page, '#rf'); ok(await last(page).locator('#pp').inputValue() === '600', 'bouton « l\'utiliser » remplit 600');
-  await clk(page, '#ok'); await sleep(150);
   if (await last(page).locator('#flt').count()) { await fil(page, '#flt', '10000'); await clk(page, '#go'); await sleep(150); }
   const cart = await page.evaluate(() => S.cart.map(l => l.name + '@' + l.price).join(','));
   ok(cart === 'La Béninoise 65 cl@600', 'panier : La Béninoise 65 cl à 600 F (' + cart + ')');
   ok(/1/.test(await benTile.locator('.q').textContent()), 'pastille quantité sur la tuile groupée');
 
-  console.log('\n[3] Tous les prix : prix conseillés seulement sur demande');
+  console.log('\n[3] Prix modifiables par la gérante');
   await page.evaluate(() => priceAllSheet(null, true)); await sleep(150);
-  ok(await last(page).locator('#rfa').count() === 1, 'bouton « Remplir avec les prix conseillés » présent');
-  await clk(page, '#rfa'); await clk(page, '#ok'); await sleep(150);
-  const pr = await page.evaluate(() => S.products.filter(p => p.src === 'sobebra').every(p => p.price === p.ref));
-  ok(pr, 'après validation, chaque format a son prix (= conseillé)');
+  const pid = await page.evaluate(() => S.products.filter(p => p.name === 'Guinness 33 cl')[0].id);
+  await last(page).locator('[data-pid="' + pid + '"]').fill('800'); await clk(page, '#ok'); await sleep(150);
+  ok(await page.evaluate(() => S.products.filter(p => p.name === 'Guinness 33 cl')[0].price === 800), 'prix du catalogue modifiable (Guinness 33 cl → 800 F)');
+  await boot(page);
+  ok(await page.evaluate(() => S.products.filter(p => p.name === 'Guinness 33 cl')[0].price === 800), 'prix modifié conservé au rechargement (pas réécrit par le catalogue)');
 
   console.log('\n[4] Création d\'un produit avec format');
   await page.evaluate(() => newProdSheet()); await sleep(150);
@@ -231,8 +229,8 @@ async function shot(page, name) { if (SHOTS) await page.screenshot({ path: SHOTS
   await fil(page, '#c', 'usine'); await clk(page, '#ok'); await nav;
   await page.waitForFunction(() => window.BOOTED === 2 || window.BOOTED === true);
   await page.waitForFunction(() => !document.getElementById('splash'), null, { timeout: 5000 });
-  const fac = await page.evaluate(() => ({ pin: S.settings.pin, w: S.settings.welcomed, tg: S.settings.tagline, ev: S.ev.length, pr: S.products.filter(p => p.price).length, n: S.products.length }));
-  ok(!fac.w && fac.tg === '' && fac.ev === 0 && fac.pr === 0 && fac.pin === '', 'état d\'usine : premier lancement, réglages et prix vierges');
+  const fac = await page.evaluate(() => ({ g800: S.products.filter(p => p.name === 'Guinness 33 cl')[0].price, pin: S.settings.pin, w: S.settings.welcomed, tg: S.settings.tagline, ev: S.ev.length, pr: S.products.filter(p => p.price).length, n: S.products.length }));
+  ok(!fac.w && fac.tg === '' && fac.ev === 0 && fac.pr === 35 && fac.pin === '' && fac.g800 === 700, 'état d\'usine : premier lancement, réglages vierges, prix du catalogue d\'origine');
   ok(await last(page).locator('#skip').count() === 1, 'écran de bienvenue du premier jour');
   await boot(page);
   ok(await page.evaluate(() => S.ev.length === 0 && !S.settings.welcomed), 'rechargement : aucune ancienne donnée ne revient');

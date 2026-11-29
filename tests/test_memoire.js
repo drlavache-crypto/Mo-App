@@ -18,7 +18,7 @@ async function sell(page, qty, mode) {
   // vend `qty` fois le 1er produit à Nathalie ; mode : null (confié), 'cash', 'momo'
   await page.evaluate(() => { var s = S.staff.filter(x => x.name === 'Nathalie')[0]; S.ui.staff = s.id; });
   for (let i = 0; i < qty; i++) {
-    await page.evaluate(() => tapProd(S.products.filter(p => p.active)[0].id));
+    await page.evaluate(() => tapProd(S.products.filter(p => p.name === 'Amiwo')[0].id));
     if (await page.$('.sheet #pp')) { await fil(page, '#pp', '600'); await clk(page, '#ok'); }
     if (await page.$('.sheet #flt')) { await fil(page, '#flt', '5000'); await clk(page, '#go'); await sleep(50); }
   }

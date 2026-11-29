@@ -455,7 +455,7 @@ html.light button:focus-visible,html.light .btn:focus-visible{outline-color:var(
 <script>
 'use strict';
 (function(){try{var f=document.createElement('div');f.style.display='flex';f.style.flexDirection='column';f.style.rowGap='1px';f.appendChild(document.createElement('div'));f.appendChild(document.createElement('div'));document.documentElement.appendChild(f);var ok=f.scrollHeight===1;f.parentNode.removeChild(f);if(!ok)document.documentElement.className+=' nofg'}catch(e){}})();
-var VERSION='4.0.0';
+var VERSION='4.0.1';
 var KEY='moapp.v1';
 var DEFCATS=[{id:'biere',name:'Bières',look:'bottle'},{id:'sucrerie',name:'Sodas',look:'can'},{id:'plat',name:'Plats',look:'plate'},{id:'autre',name:'Autres',look:'glass'}];
 var LOOKS=[['bottle','Bouteille'],['can','Canette'],['water','Eau'],['plate','Assiette'],['glass','Verre'],['flacon','Flacon'],['service','Prestation'],['bag','Article']];
@@ -468,7 +468,7 @@ var PRESETS=[
 ];
 /* ===== Catalogue boissons V4 : source unique = catalogue SOBEBRA fourni (diapositives 2 à 4).
    [gamme, catégorie, photo, mots pour la dictée, [[format, prix conseillé SOBEBRA FCFA]]]
-   Les prix conseillés ne sont JAMAIS appliqués automatiquement : la gérante les valide. ===== */
+   Prix de vente = prix du catalogue fourni (décision du 29/11/2026), modifiables par la gérante. ===== */
 var CAT_SRC='Catalogue visuel SOBEBRA Bénin, prix conseillés au détail vérifiés le 29/11/2026';
 var SOBEBRA=[
 ['Imperial Tonic','sucrerie','imperial-tonic','impérial, tonic impérial',[['Verre 30 cl',250]]],
@@ -497,7 +497,7 @@ function sbVoice(g,f,fi){
   return w+' '+k+(fi===0?', '+g[3]:'');
 }
 function sbProduct(g,gi,f,fi){
-  return {id:'s'+gi+'f'+fi+uid(),name:g[0]+' '+f[0],grp:g[0],fmt:f[0],ref:f[1],cat:g[1],color:COLORS[gi%COLORS.length],price:0,photo:'cat/'+g[2]+'.jpg',track:true,active:true,uses:0,voice:sbVoice(g,f[0],fi),src:'sobebra'};
+  return {id:'s'+gi+'f'+fi+uid(),name:g[0]+' '+f[0],grp:g[0],fmt:f[0],ref:f[1],cat:g[1],color:COLORS[gi%COLORS.length],price:f[1],photo:'cat/'+g[2]+'.jpg',track:true,active:true,uses:0,voice:sbVoice(g,f[0],fi),src:'sobebra'};
 }
 function catalogueProducts(){var out=[];SOBEBRA.forEach(function(g,gi){g[4].forEach(function(f,fi){out.push(sbProduct(g,gi,f,fi))})});return out}
 function fmtVol(f){var m=/(\d+(?:,\d+)?)\s*(cl|l)\b/i.exec(f||'');if(!m)return 0;var v=parseFloat(m[1].replace(',','.'));return m[2].toLowerCase()==='l'?v*100:v}
@@ -539,7 +539,7 @@ function avColor(s){var i=0;for(var k=0;k<s.name.length;k++)i+=s.name.charCodeAt
 
 /* ================= données ================= */
 function fresh(){
-  return {v:2,seq:0,lastHash:'00000000',settings:{bar:'',pin:'',alertMin:30,welcomed:false,lastBackup:0,patronTel:'',tagline:'',splash:true},
+  return {v:2,seq:0,lastHash:'00000000',settings:{bar:'',pin:'',alertMin:30,welcomed:false,lastBackup:0,patronTel:'',tagline:'',splash:true,sbPrices:1},
     staff:[{id:uid(),name:'Gérante',role:'gerante',active:true},{id:uid(),name:'Nathalie',role:'serveuse',active:true},{id:uid(),name:'Rachel',role:'serveuse',active:true},{id:uid(),name:'Comptoir',role:'comptoir',active:true}],
     products:catalogueProducts().concat(PRESETS.filter(function(p){return p[1]==='plat'}).map(function(p,i){return{id:'p'+i+uid(),name:p[0],cat:p[1],color:p[2],price:0,photo:'',track:false,active:true,uses:0,voice:p[3]||''}})),
     days:[],ev:[],cart:[],cats:JSON.parse(JSON.stringify(DEFCATS)),ui:{tab:'vente',staff:null,cat:'tout',q:''}};
@@ -555,6 +555,7 @@ function migrate(s){
     s.v=2;
   }
   if(!s.cats)s.cats=JSON.parse(JSON.stringify(DEFCATS));
+  if(!s.settings.sbPrices){(s.products||[]).forEach(function(p){if(p.src==='sobebra'&&!p.price&&p.ref)p.price=p.ref});s.settings.sbPrices=1}
   if(s.staff&&!s.staff.some(function(x){return x.role==='gerante'}))s.staff.unshift({id:uid(),name:'Gérante',role:'gerante',active:true});
   s.ui=s.ui||{};s.ui.q='';s.ui.cat=s.ui.cat||'tout';s.ui.tab=s.ui.tab||'vente';s.cart=s.cart||[];
   return s;
@@ -1651,9 +1652,9 @@ function retireProd(p,after){
 }
 function catalogSheet(after){
   var byName={};S.products.forEach(function(p){byName[norm(p.name)]=p});
-  var h='<h2>Catalogue boissons SOBEBRA</h2><p class="muted small">Photos et formats du catalogue SOBEBRA fourni. Cochez ce que vous vendez. Les prix restent à saisir (le prix conseillé vous sera proposé).</p>';
+  var h='<h2>Catalogue boissons SOBEBRA</h2><p class="muted small">Photos, formats et prix du catalogue SOBEBRA fourni. Cochez ce que vous vendez ; les prix restent modifiables (Tous les prix).</p>';
   SOBEBRA.forEach(function(g,gi){
-    h+='<div class="kg"><div class="kgh"><img class="pk" src="cat/'+g[2]+'.jpg" alt=""><b>'+esc(g[0])+'</b></div><div class="kgf">'+g[4].map(function(f,fi){var ex=byName[norm(g[0]+' '+f[0])],on=ex&&ex.active;return '<label class="kfx'+(on?' dis':'')+'"><input type="checkbox" data-g="'+gi+'" data-f="'+fi+'" '+(on?'checked disabled':'checked')+'><span>'+esc(f[0])+'</span><small class="n">'+(on?'déjà sur la carte':'conseillé '+fmt(f[1]))+'</small></label>'}).join('')+'</div></div>';
+    h+='<div class="kg"><div class="kgh"><img class="pk" src="cat/'+g[2]+'.jpg" alt=""><b>'+esc(g[0])+'</b></div><div class="kgf">'+g[4].map(function(f,fi){var ex=byName[norm(g[0]+' '+f[0])],on=ex&&ex.active;return '<label class="kfx'+(on?' dis':'')+'"><input type="checkbox" data-g="'+gi+'" data-f="'+fi+'" '+(on?'checked disabled':'checked')+'><span>'+esc(f[0])+'</span><small class="n">'+(on?'déjà sur la carte':fmt(f[1]))+'</small></label>'}).join('')+'</div></div>';
   });
   var olds=S.products.filter(function(p){return p.active&&!p.src&&!p.uses&&OLD_DRINKS.indexOf(p.name)>=0});
   if(olds.length)h+='<label class="row" style="margin:14px 0 4px"><input type="checkbox" id="ro" checked style="width:22px;height:22px"> <span class="grow small">Retirer les '+olds.length+' anciennes boissons d\'exemple jamais vendues ('+esc(olds.map(function(p){return p.name}).slice(0,4).join(', '))+(olds.length>4?'…':'')+')</span></label>';
@@ -1664,7 +1665,7 @@ function catalogSheet(after){
       sh.querySelectorAll('[data-g]').forEach(function(c){
         if(!c.checked||c.disabled)return;var g=SOBEBRA[+c.getAttribute('data-g')],fi=+c.getAttribute('data-f'),f=g[4][fi],ex=byName[norm(g[0]+' '+f[0])];
         if(!catById(g[1]))S.cats.push({id:g[1],name:g[1]==='biere'?'Bières':'Sodas',look:g[1]==='biere'?'bottle':'can'});
-        if(ex){ex.active=true;ex.grp=g[0];ex.fmt=f[0];ex.ref=f[1];if(!ex.photo)ex.photo='cat/'+g[2]+'.jpg';n++;return}
+        if(ex){ex.active=true;ex.grp=g[0];ex.fmt=f[0];ex.ref=f[1];if(!ex.price)ex.price=f[1];if(!ex.photo)ex.photo='cat/'+g[2]+'.jpg';n++;return}
         S.products.push(sbProduct(g,+c.getAttribute('data-g'),f,fi));n++;
       });
       var ro=sh.querySelector('#ro');if(ro&&ro.checked)olds.forEach(function(p){p.active=false;S.cart=S.cart.filter(function(l){return l.pid!==p.id})});
@@ -2082,7 +2083,7 @@ function doFactory(){
 }
 function welcome(){
   if(S.settings.welcomed)return;
-  sheet('<h2>Bienvenue sur Mo<span style="color:var(--gold)">\'</span>App</h2><p class="muted">Caisse, factures et contrôle des ventes. Fonctionne sans internet.</p><div class="card small" style="line-height:1.6"><b>1.</b> Ouvrez la journée avec le fond de caisse.<br><b>2.</b> Choisissez qui sert, touchez les produits (ou dictez 🎙️), confiez : une facture numérotée est émise.<br><b>3.</b> Quand la serveuse rapporte l\'argent : La boucle → Recevoir l\'argent.<br><b>4.</b> Le soir : Journée → Clôturer, comptez, envoyez le point.</div><label class="lb">Nom de l\'établissement (facultatif)</label><input class="in" id="bar" placeholder="ex : Bar Le Rendez-vous"><label class="lb">Prénom de la gérante (facultatif)</label><input class="in" id="gnm" placeholder="ex : Aïcha"><div class="muted small" style="margin:16px 2px 8px">Votre carte</div><button class="btn pri full" id="ok">Partir du catalogue (boissons SOBEBRA et plats) et saisir mes prix</button><button class="btn full" id="empty" style="margin-top:8px">Commencer avec une carte vide</button><button class="btn ghost full" id="skip" style="margin-top:6px">Plus tard</button><p class="muted small center" style="margin-top:8px">Boissons : photos et formats du catalogue SOBEBRA ; les prix restent à saisir (le prix conseillé est proposé). Tout se modifie dans Réglages → Gérer la carte.</p>',function(sh){
+  sheet('<h2>Bienvenue sur Mo<span style="color:var(--gold)">\'</span>App</h2><p class="muted">Caisse, factures et contrôle des ventes. Fonctionne sans internet.</p><div class="card small" style="line-height:1.6"><b>1.</b> Ouvrez la journée avec le fond de caisse.<br><b>2.</b> Choisissez qui sert, touchez les produits (ou dictez 🎙️), confiez : une facture numérotée est émise.<br><b>3.</b> Quand la serveuse rapporte l\'argent : La boucle → Recevoir l\'argent.<br><b>4.</b> Le soir : Journée → Clôturer, comptez, envoyez le point.</div><label class="lb">Nom de l\'établissement (facultatif)</label><input class="in" id="bar" placeholder="ex : Bar Le Rendez-vous"><label class="lb">Prénom de la gérante (facultatif)</label><input class="in" id="gnm" placeholder="ex : Aïcha"><div class="muted small" style="margin:16px 2px 8px">Votre carte</div><button class="btn pri full" id="ok">Partir du catalogue (boissons SOBEBRA avec prix, plats à compléter)</button><button class="btn full" id="empty" style="margin-top:8px">Commencer avec une carte vide</button><button class="btn ghost full" id="skip" style="margin-top:6px">Plus tard</button><p class="muted small center" style="margin-top:8px">Boissons : photos, formats et prix du catalogue SOBEBRA. Plats : prix à saisir. Tout se modifie dans Réglages → Gérer la carte.</p>',function(sh){
     function done(){S.settings.bar=sh.querySelector('#bar').value.trim();var gn=sh.querySelector('#gnm').value.trim(),g=gerante();if(gn&&g)g.name=gn;S.settings.welcomed=true;save();closeSheet();render()}
     sh.querySelector('#ok').onclick=function(){done();priceAllSheet(null,true)};sh.querySelector('#skip').onclick=done;
     sh.querySelector('#empty').onclick=function(){S.products.forEach(function(p){p.active=false});done();bulkAddSheet()};

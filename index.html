@@ -27,7 +27,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
 .n{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .wrap{max-width:640px;margin:0 auto;padding:0 16px}
-header{position:sticky;top:0;z-index:20;background:rgba(11,13,18,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:calc(10px + env(safe-area-inset-top)) 0 10px;border-bottom:1px solid var(--ln)}
+header{position:-webkit-sticky;position:sticky;top:0;z-index:20;background:rgba(11,13,18,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:calc(10px + env(safe-area-inset-top)) 0 10px;border-bottom:1px solid var(--ln)}
 .hd{display:flex;align-items:center;gap:10px}
 .logo{font-weight:800;font-size:22px;letter-spacing:-.6px}
 .logo i{font-style:normal;color:var(--gold)}
@@ -48,7 +48,7 @@ h2{font-size:17px;font-weight:700;margin:22px 0 12px;letter-spacing:-.2px}
 .card{background:linear-gradient(180deg,var(--s2),var(--s1));border:1px solid var(--ln);border-radius:var(--r);padding:16px;margin:10px 0;box-shadow:var(--sh)}
 .hero{position:relative;overflow:hidden;border-radius:22px;padding:18px;margin-top:14px;background:linear-gradient(135deg,#1c1a16 0%,#2a2214 45%,#14161d 100%);border:1px solid rgba(214,176,106,.22);box-shadow:0 18px 40px rgba(0,0,0,.45)}
 .hero:before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(241,215,156,.22),transparent 65%)}
-.hero:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(255,255,255,.012) 22px 23px);pointer-events:none}
+.hero:after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(255,255,255,.012) 22px 23px);pointer-events:none}
 .hero .lbl{font-size:12px;color:var(--gold2);letter-spacing:.8px;text-transform:uppercase;opacity:.85}
 .hero .big{font-size:34px;font-weight:800;margin:4px 0 14px;letter-spacing:-1px}
 .hero .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative;z-index:1}
@@ -138,7 +138,7 @@ nav.tabs .bdg{position:absolute;top:8px;left:calc(50% + 6px);background:var(--re
 .it.void .x{text-decoration:line-through}
 .tag{font-size:10.5px;padding:3px 8px;border-radius:99px;background:var(--s3);color:var(--mut);font-weight:700;letter-spacing:.2px;white-space:nowrap}
 .tag.r{background:var(--redb);color:#fda4a4}.tag.g{background:var(--emb);color:#9ff0cc}.tag.b{background:var(--blueb);color:#b4ccff}.tag.a{background:rgba(214,176,106,.14);color:var(--gold2)}
-.sheetbg{position:fixed;inset:0;background:rgba(0,0,0,.66);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:50;display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
+.sheetbg{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.66);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:50;display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
 .sheet{background:linear-gradient(180deg,#191d27,#12151c);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:14px 18px calc(22px + env(safe-area-inset-bottom));border-top:1px solid var(--ln2);animation:up .22s cubic-bezier(.2,.8,.2,1)}
 .sheet h2{margin-top:6px;font-size:19px}
 .grab{width:42px;height:5px;border-radius:9px;background:var(--ln2);margin:0 auto 10px}
@@ -221,6 +221,14 @@ button.qn{border-bottom:2px dashed var(--ln2);padding:2px 4px}
   .sheetbg{align-items:center}
   .again small{max-width:520px}
 }
+
+/* Anciens Safari (iOS 12-14.0) : pas de « gap » sur flexbox → marges de secours */
+.nofg .hd>*+*,.nofg .row>*+*,.nofg .staffs>*+*,.nofg .staff>*+*,.nofg .ard .top>*+*,.nofg .list .it>*+*,.nofg .toast>*+*,.nofg .ln>*+*,.nofg .banner>*+*,.nofg .stk>*+*,.nofg .inv>*+*,.nofg .again>*+*,.nofg .cartbar .in2>*+*{margin-left:10px}
+.nofg .chips>*+*,.nofg .recents>*+*,.nofg .rc>*+*,.nofg .ard .acts>*+*,.nofg .quick>*,.nofg .receipt .l>*+*,.nofg .btn>*+*{margin-left:8px}
+.nofg .quick>*{margin-bottom:8px}.nofg .quick{margin-left:-8px}
+.nofg .pill>*+*,.nofg .wave>*+*,.nofg .loop .lp>*+*{margin-left:6px}.nofg .seg>*+*{margin-left:4px}
+.nofg .hd>.pill{margin-left:auto}
+.nofg nav.tabs button>*+*,.nofg .loop .nd>*+*,.nofg .tile.add>*+*{margin-top:4px}
 .hidden{display:none!important}
 .center{text-align:center}
 </style>
@@ -232,7 +240,8 @@ button.qn{border-bottom:2px dashed var(--ln2);padding:2px 4px}
 <nav class="tabs"><div class="in2" id="tabs"></div></nav>
 <script>
 'use strict';
-var VERSION='3.0.1';
+(function(){try{var f=document.createElement('div');f.style.display='flex';f.style.flexDirection='column';f.style.rowGap='1px';f.appendChild(document.createElement('div'));f.appendChild(document.createElement('div'));document.documentElement.appendChild(f);var ok=f.scrollHeight===1;f.parentNode.removeChild(f);if(!ok)document.documentElement.className+=' nofg'}catch(e){}})();
+var VERSION='3.0.2';
 var KEY='moapp.v1';
 var CATS=[['tout','Tout'],['biere','Bières'],['sucrerie','Sucreries'],['eau','Eaux'],['plat','Plats'],['autre','Autres']];
 var CATNAME={biere:'Bière',sucrerie:'Sucrerie',eau:'Eau',plat:'Plat',autre:'Autre'};
@@ -873,10 +882,21 @@ function reportSheet(dayId,justClosed){
     var bk=sh.querySelector('#bk');if(bk)bk.onclick=exportBackup;
   });
 }
+function iosMajor(){var m=navigator.userAgent.match(/OS (\d+)_\d+(?:_\d+)? like Mac OS X/);return m?parseInt(m[1],10):0}
+function canDownload(){return 'download' in document.createElement('a')&&!(iosMajor()&&iosMajor()<13)}
 function shareFile(blob,name,type){
   try{var f=new File([blob],name,{type:type});
     if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).catch(function(){});return}}catch(e){}
+  if(!canDownload()){
+    var u=URL.createObjectURL(blob);
+    if(/^image\//.test(type)){sheet('<h2>Image prête</h2><p class="muted small">Appuyez longuement sur l\'image, puis « Enregistrer l\'image » ou « Partager ».</p><img src="'+u+'" style="width:100%;border-radius:12px">');return}
+    var fr=new FileReader();fr.onload=function(){copyText(fr.result,name)};fr.readAsText(blob);return;
+  }
   var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);toast('Fichier enregistré dans Téléchargements');
+}
+function copyText(t,label){
+  var ok=false;try{var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.setSelectionRange(0,t.length);ok=document.execCommand('copy');document.body.removeChild(ta)}catch(e){}
+  sheet('<h2>'+(ok?'Copié':'À copier')+'</h2><p class="muted small">'+(ok?'Le contenu de « '+esc(label)+' » est copié. Collez-le dans WhatsApp (à vous-même), Notes ou un e-mail pour le garder.':'Sélectionnez tout le texte ci-dessous, puis Copier.')+'</p><textarea class="in" rows="6" readonly>'+esc(t.length>200000&&ok?t.slice(0,2000)+'…':t)+'</textarea><button class="btn full" style="margin-top:10px" onclick="closeSheet()">Fermer</button>');
 }
 function shareText(t){if(navigator.share){navigator.share({text:t}).catch(function(){});return}window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}
 
@@ -893,6 +913,12 @@ function importBackup(f){
       sheet('<h2>Restaurer ce fichier ?</h2><div class="card small"><div>Factures : <b>'+nb+'</b></div><div>Journées : <b>'+s.days.length+'</b></div><div>Produits : <b>'+s.products.filter(function(p){return p.active}).length+'</b></div>'+(o.exportedAt?'<div>Créé le : <b>'+dstr(o.exportedAt)+' '+hm(o.exportedAt)+'</b></div>':'')+'</div><p class="pos small">Les données actuelles de ce téléphone seront remplacées.</p><div class="row"><button class="btn grow" onclick="closeSheet()">Non</button><button class="btn pri grow" id="y">Restaurer</button></div>',function(sh){sh.querySelector('#y').onclick=function(){S=s;S.cart=S.cart||[];S.ui={tab:'vente',cat:'tout',q:''};save();closeAll();render();toast('Données restaurées')}});
     }catch(e){toast('Ce fichier n\'est pas un transfert MoApp')}
   };fr.readAsText(f);
+}
+function exportCopy(){S.settings.lastBackup=Date.now();save();copyText(JSON.stringify({app:'MoApp',version:VERSION,exportedAt:Date.now(),data:S}),'transfert MoApp')}
+function pasteImport(){
+  sheet('<h2>Coller un transfert</h2><p class="muted small">Collez ici le texte du transfert (copié depuis l\'autre appareil).</p><textarea class="in" id="pt" rows="6"></textarea><button class="btn pri full" id="ok" style="margin-top:12px">Restaurer</button>',function(sh){
+    sh.querySelector('#ok').onclick=function(){var t=sh.querySelector('#pt').value.trim();if(!t)return;closeSheet();importBackup(new Blob([t],{type:'application/json'}))};
+  });
 }
 function exportCSV(){
   var rows=[['Facture','Date','Heure','Servi par','Produit','Quantité','Prix unitaire','Montant ligne','Total facture','Statut','Mode','Empreinte']];
@@ -982,7 +1008,9 @@ function grammarWords(products,staff){
 var VOICE={model:null,loading:false,stream:null,ctx:null,node:null,rec:null,web:null};
 var VOICE_CACHE='moapp-voice-2';
 var VOICE_PARTS=['voice/model.part0','voice/model.part1','voice/model.part2','voice/model.part3','voice/model.part4'];
+function voiceSupported(){var i=iosMajor();if(i&&i<14)return false;return !!(window.WebAssembly&&window.caches&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&(window.AudioContext||window.webkitAudioContext))}
 function voiceInstalled(cb){
+  if(!voiceSupported())return cb(false);
   if(!('caches' in window))return cb(false);
   caches.open(VOICE_CACHE).then(function(c){return Promise.all(VOICE_PARTS.concat(['voice/vosk.js']).map(function(u){return c.match(u)}))}).then(function(r){cb(r.every(Boolean))}).catch(function(){cb(false)});
 }
@@ -1058,7 +1086,7 @@ function voiceSheet(){
     function idle(){
       box.innerHTML='<h2>Dicter une commande</h2><p class="muted small">Exemple : « <b>Rachel, deux bénin et un coca</b> » · « <b>Nathalie trois flag payé momo</b> »</p>'+
         (inst?'<button class="mic big" id="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><p class="center muted small">Touchez puis parlez près du téléphone</p>':
-        '<div class="banner">La dictée hors ligne n\'est pas installée sur ce téléphone. Réglages → Dictée vocale.</div>'+(webSpeechOK()?'<button class="btn full" id="web">Dicter avec internet</button>':''))+
+        '<div class="banner">'+(voiceSupported()?'La dictée hors ligne n\'est pas installée sur cet appareil. Réglages → Dictée vocale.':'Cet appareil est trop ancien pour la dictée hors ligne. Utilisez le micro du clavier ci-dessous, ou la saisie à l\'écran.')+'</div>'+(webSpeechOK()?'<button class="btn full" id="web">Dicter avec internet</button>':''))+
         '<label class="lb">Ou écrivez / dictez au clavier</label><div class="row"><input class="in grow" id="tx" placeholder="rachel deux bénin un coca" autocomplete="off"><button class="btn pri" id="ok">OK</button></div>';
       var g=box.querySelector('#go');if(g)g.onclick=listen;
       var wb=box.querySelector('#web');if(wb)wb.onclick=function(){box.innerHTML='<h2>J\'écoute…</h2><div class="wave"><i></i><i></i><i></i><i></i><i></i></div>';webSpeechStart(function(t){result(t)},function(e){toast('Dictée impossible : '+esc(String(e)));idle()})};
@@ -1106,6 +1134,7 @@ function repeatLast(sid){var l=lastOrder(sid);if(!l)return;ensureDay(function(){
 function voiceSettingsHtml(){return '<div class="sec"><h2>Dictée vocale</h2><span class="tag a">option</span></div><div class="card" id="vcard"><div class="muted small">Vérification…</div></div>'}
 function mountVoiceSettings(){
   var c=$('vcard');if(!c)return;
+  if(!voiceSupported()){c.innerHTML='<div class="row"><span class="tag r">Non disponible</span><span class="muted small grow">Cet appareil est trop ancien pour la dictée hors ligne (iOS 14 ou Android récent requis). Toutes les autres fonctions marchent normalement.</span></div>';return}
   voiceInstalled(function(inst){
     c.innerHTML=inst?'<div class="row"><span class="tag g">Installée</span><span class="muted small grow">Fonctionne sans internet. Idéale en journée ; le soir, utilisez des écouteurs avec micro.</span></div><div class="row" style="margin-top:12px"><button class="btn pri grow" onclick="voiceSheet()">Essayer</button><button class="btn bad" id="vrm">Désinstaller</button></div>':
       '<p class="small muted">Dictez une commande : « Rachel, deux bénin et un coca ». La commande est relue à voix haute, puis validée d\'un seul appui. Téléchargement unique d\'environ 51 Mo (en wifi de préférence), ensuite plus besoin d\'internet.</p><button class="btn pri full" id="vin">Installer la dictée hors ligne</button><div id="vpg" class="hidden" style="margin-top:12px"><div class="prog"><i id="vbar"></i></div><div class="small muted center" id="vtx">0 %</div></div>';
@@ -1303,7 +1332,7 @@ function vDev(){
   var v=verifyChain(),lb=S.settings.lastBackup,size=0;try{size=(localStorage.getItem(KEY)||'').length}catch(e){}
   var h='<div class="sec"><h2>Espace technique</h2><a onclick="devOpen=false;render()">Fermer</a></div>';
   h+='<div class="card devh"><b>Mémoire &amp; transfert</b><p class="small muted">Toutes les données vivent sur ce téléphone, enregistrées à deux endroits. Pour changer de téléphone : créez un fichier de transfert, envoyez-le-vous (WhatsApp, e-mail, Drive), puis restaurez-le sur le nouveau téléphone.</p><div class="small">Dernier transfert : <b>'+(lb?dstr(lb)+' '+hm(lb):'jamais')+'</b> · Taille : <b class="n">'+Math.round(size/1024)+' Ko</b></div>'+
-  '<button class="btn pri full" style="margin-top:12px" onclick="exportBackup()">Créer un fichier de transfert</button><label class="btn full" style="margin-top:8px">Restaurer un fichier de transfert<input type="file" accept="application/json,.json" class="hidden" onchange="if(this.files[0])importBackup(this.files[0])"></label></div>';
+  '<button class="btn pri full" style="margin-top:12px" onclick="exportBackup()">Créer un fichier de transfert</button><label class="btn full" style="margin-top:8px">Restaurer un fichier de transfert<input type="file" accept="application/json,.json" class="hidden" onchange="if(this.files[0])importBackup(this.files[0])"></label><button class="btn full" style="margin-top:8px" onclick="exportCopy()">Copier le transfert (texte)</button><button class="btn full" style="margin-top:8px" onclick="pasteImport()">Coller un transfert (texte)</button></div>';
   h+='<div class="card"><b>Intégrité des factures</b><p class="small muted">Chaque facture porte une empreinte calculée à partir de la précédente. Toute modification ou suppression casse la chaîne.</p>'+(v.bad.length?'<div class="ecart ko small">'+v.bad.length+' anomalie(s) : '+esc(v.bad.slice(0,5).join(', '))+'</div>':'<div class="ecart ok" style="font-size:16px">'+v.count+' facture(s) vérifiée(s) · chaîne intacte</div>')+'<div class="small muted" style="margin-top:8px">Dernière empreinte : '+esc(S.lastHash||'—')+'</div></div>';
   h+='<div class="card"><b>Exports</b><p class="small muted">Liste de toutes les factures, ligne par ligne, à ouvrir dans Excel.</p><button class="btn full" onclick="exportCSV()">Exporter les factures pour Excel</button></div>';
   h+='<div class="card"><b>Zone sensible</b><p class="small muted">Efface toutes les données de ce téléphone. Faites d\'abord un transfert.</p><button class="btn bad full" onclick="wipeSheet()">Tout effacer</button></div>';

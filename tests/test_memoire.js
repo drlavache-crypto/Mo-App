@@ -37,10 +37,10 @@ async function sell(page, qty, mode) {
   ok(await page.$('.sheet #skip'), 'écran de bienvenue affiché');
   await fil(page, '#bar', 'Test'); await clk(page, '#skip');
   await sell(page, 2, null);
-  let st = await page.evaluate(() => ({ n: S.ev.filter(e => e.type === 'remise').length, bal: balances()[S.staff[0].id].bal, wn: S.wn }));
+  let st = await page.evaluate(() => ({ n: S.ev.filter(e => e.type === 'remise').length, bal: balances()[S.staff.filter(x => x.name === 'Nathalie')[0].id].bal, wn: S.wn }));
   ok(st.n === 1 && st.bal === 1200, 'facture émise, Nathalie doit 1 200 F');
-  await page.evaluate(() => versSheet(S.staff[0].id)); await clk(page, '#ok'); await sleep(50);
-  ok(await page.evaluate(() => balances()[S.staff[0].id].bal === 0), 'argent rapporté : solde 0');
+  await page.evaluate(() => versSheet(S.staff.filter(x => x.name === 'Nathalie')[0].id)); await clk(page, '#ok'); await sleep(50);
+  ok(await page.evaluate(() => balances()[S.staff.filter(x => x.name === 'Nathalie')[0].id].bal === 0), 'argent rapporté : solde 0');
   await sell(page, 1, 'cash');
   await sleep(500);
   let c = await copies(page);
@@ -118,13 +118,13 @@ async function sell(page, qty, mode) {
   await boot(page);
   ok(await page.evaluate(() => !!S.days[0].closedAt), 'clôture conservée au rechargement');
 
-  console.log('\n[8] Hors ligne (service worker v3.3.0)');
+  console.log('\n[8] Hors ligne (service worker de la version en cours)');
   await page.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: 8000 }).catch(() => {});
   await boot(page); await sleep(500);
-  ok(await page.evaluate(() => caches.keys().then(k => k.indexOf('moapp-v3.3.0') >= 0)), 'cache moapp-v3.3.0 en place');
+  ok(await page.evaluate(() => caches.keys().then(k => k.indexOf('moapp-v' + VERSION) >= 0)), 'cache de la version en cours en place');
   await ctx.setOffline(true);
   await page.reload(); await page.waitForFunction(() => window.BOOTED === 2, null, { timeout: 8000 });
-  ok(await page.evaluate(() => S.days.length === 1 && VERSION === '3.3.0'), 'appli ouverte sans réseau avec ses données');
+  ok(await page.evaluate(() => S.days.length === 1 && !!VERSION), 'appli ouverte sans réseau avec ses données');
   await ctx.close();
 
   ok(errs.length === 0, 'aucune erreur JavaScript' + (errs.length ? ' : ' + errs.join(' | ') : ''));

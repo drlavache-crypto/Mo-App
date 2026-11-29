@@ -1,4 +1,4 @@
-MoApp v3.3.0 — mémoire fiable (deux copies numérotées, la plus récente gagne), jauge Mémoire (compatible iPad iOS 12)
+MoApp v4.0.0 — catalogue SOBEBRA par format, factures Payée / À encaisser, accueil, horloge, capture, gérante et photos (compatible iPad iOS 12)
 =============================
 Caisse de bar hors ligne : ventes, factures numérotées et scellées, boucle Gérante → Serveuse → Client → Serveuse → Gérante,
 stock, point du soir au patron, dictée vocale optionnelle. Android, iPhone, iPad, PC (Chrome / Edge / Safari).
@@ -27,3 +27,13 @@ MÉMOIRE (v3.3) : chaque enregistrement est numéroté et écrit à deux endroit
   Au démarrage, la copie la plus récente gagne. Si la mémoire rapide (~5 Mo) est pleine, la grande mémoire prend le relais
   sans perte. Jauge visible dans Réglages → Mémoire. Faites un transfert régulièrement (espace technique).
 TESTS : node tests/test_memoire.js (Playwright + Chrome, appli servie sur http://127.0.0.1:8765/).
+
+V4 (29/11/2026)
+  Catalogue boissons : 17 boissons / 35 formats du catalogue visuel SOBEBRA fourni (photos dans cat/). Prix à saisir :
+    le prix conseillé SOBEBRA (vérifié le 29/11/2026) est proposé, jamais appliqué sans geste de la gérante.
+  Factures : statut Payée (tampon), À encaisser, Partielle, Crédit client ; filtre « À encaisser » toutes journées.
+  Accueil (accroche modifiable dans Réglages), horloge à la seconde, capture d'écran (bouton appareil photo),
+  clôture sans comptage (confirmation), Effacer les ventes, Réinitialisation d'usine, écran d'au revoir.
+  Personnel : rôle Gérante, photos, option « Photos sur les factures numériques ».
+  Capture : bibliothèque html2canvas 1.4.1 (licence MIT, lib/LICENCE-html2canvas.txt).
+TESTS : node tests/test_memoire.js (24) et node tests/test_v4.js (71).

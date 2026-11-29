@@ -28,7 +28,8 @@ const EXPECT = {
   'World Cola Verre 30 cl': 300, 'World Cola Verre 50 cl': 500, 'World Cola PET 1,5 L': 900, 'YouZou 30 cl': 300, 'YouZou 50 cl': 500,
   'Guinness 33 cl': 700, 'Castel Beer 50 cl': 500, 'Flag Spéciale 65 cl': 600, 'Pils 33 cl': 350
 };
-const NOPHOTO = ['Coca-Cola 33 cl', 'Pizza', 'Chawarma', 'Burger', 'Amiwo', 'Coquillettes saucisses ou viande', 'Omelette garnie', 'Pâte noire sauce assrokouin'];
+const NOPHOTO = ['Coca-Cola 33 cl', 'Coca-Cola 50 cl'];
+const DISHES = ['Pizza', 'Chawarma', 'Burger', 'Amiwo', 'Spaghetti omelette', 'Omelette garnie', 'Coquillettes saucisses ou viande', 'Akassa sauce moyo', 'Piron rouge piment vert'];
 
 async function catalogueChecks(browser) {
   console.log('\n[A] Catalogue, prix et photos');
@@ -58,11 +59,16 @@ async function catalogueChecks(browser) {
   ok(photos.every(x => srcDims[x.ph.replace('cat/', '')] !== undefined), 'chaque photo publiée a son original dans photos-sources/');
   ok(photos.every(x => x.th && Math.max(x.th[0], x.th[1]) <= 360 && Math.max(x.big[0], x.big[1]) <= 1200), 'tailles : vignettes ≤ 360 px, affichage ≤ 1200 px (réductions seulement)');
   const nophoto = P.filter(p => !p.photo && p.active).map(p => p.n);
-  ok(NOPHOTO.every(n => nophoto.indexOf(n) >= 0), 'sans photo fidèle exploitable → « Photo à fournir » : ' + nophoto.join(', '));
+  ok(NOPHOTO.every(n => nophoto.indexOf(n) >= 0) && nophoto.filter(n => P.find(p => p.n === n).cat === 'plat').length === 0, 'seul le Coca-Cola reste sans photo (« Photo à fournir ») : ' + nophoto.join(', '));
+  ok(!P.some(p => /assrokouin/i.test(p.n) && p.active), 'plat « pâte noire sauce assrokouin » retiré de la carte');
+  ok(DISHES.every(n => { const p = P.find(x => x.n === n); return p && /^cat\/plat-/.test(p.photo) && photos.some(x => x.ph === p.photo && x.big && x.th) }), 'les 9 plats ont leur photo, chargée en vignette et en grand');
+  await page.evaluate(() => { S.products.forEach(p => { if (p.cat === 'plat') p.photo = '' }); delete S.settings.foodPhotosV411; save(); });
+  await boot(page);
+  ok(await page.evaluate(() => S.products.filter(p => p.cat === 'plat' && p.active && /^cat\/plat-/.test(p.photo)).length === 9), 'appareil déjà en 4.1.0 : photos des 9 plats remises automatiquement');
   await page.evaluate(() => { S.ui.cat = 'tout'; render(); }); await sleep(300);
   const tiles = await page.evaluate(() => ({ imgs: Array.from(document.querySelectorAll('.tile img')).map(i => i.complete && i.naturalWidth > 0), np: document.querySelectorAll('.tile .nophoto').length, miss: document.querySelectorAll('.img-missing').length }));
   ok(tiles.imgs.every(Boolean) && tiles.miss === 0, 'écran Vendre : ' + tiles.imgs.length + ' photos affichées, aucune en échec');
-  ok(tiles.np >= 1, 'écran Vendre : produits sans photo signalés « Photo à fournir » (' + tiles.np + '), aucune illustration de remplacement');
+  ok(tiles.np >= 1, 'écran Vendre : Coca-Cola signalé « Photo à fournir » (' + tiles.np + ' tuile), aucune illustration de remplacement');
   if (SHOTS) await page.screenshot({ path: SHOTS + '/A1_vente_tablette.png', fullPage: false });
   // fiche produit : référence séparée, autres formats, photo en grand + source
   const pid = await page.evaluate(() => S.products.filter(p => p.name === 'Beaufort Lager 33 cl')[0].id);
@@ -136,6 +142,7 @@ async function deviceRun(browser, label, dev, idx) {
   ok(lay.clk && /^\d\d:\d\d:\d\d$/.test(await page.textContent('#clkt')), L + 'heure en direct visible (secondes)');
   const small = await page.evaluate(() => Array.from(document.querySelectorAll('header button, nav.tabs button, .btn, .tile, .icb, .staff')).filter(e => { var r = e.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < window.innerHeight && (r.width < 44 || r.height < 44) }).map(e => (e.id || e.className || e.tagName) + ' ' + Math.round(e.getBoundingClientRect().width) + '×' + Math.round(e.getBoundingClientRect().height)));
   ok(small.length === 0, L + 'zones tactiles ≥ 44×44 px (boutons, onglets, tuiles)' + (small.length ? ' — trop petites : ' + small.slice(0, 6).join(', ') : ''));
+  await page.waitForFunction(() => Array.from(document.querySelectorAll('img')).every(i => i.complete), null, { timeout: 8000 }).catch(() => {});
   const imgs = await page.evaluate(() => Array.from(document.querySelectorAll('img')).filter(i => { var r = i.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight }).map(i => i.complete && i.naturalWidth > 0));
   ok(imgs.every(Boolean), L + imgs.length + ' photos visibles chargées');
   if (SHOTS) await page.screenshot({ path: SHOTS + '/C' + (idx + 1) + '_vente.png' });
@@ -203,7 +210,7 @@ async function deviceRun(browser, label, dev, idx) {
   await sleep(1200); await ctx.setOffline(true);
   await page.reload(); await page.waitForFunction(() => window.BOOTED === 2, null, { timeout: 10000 }).catch(() => {});
   const off = await page.evaluate(() => ({ v: typeof VERSION !== 'undefined' && VERSION, n: S.ev.length, imgs: Array.from(document.querySelectorAll('img')).filter(i => i.getBoundingClientRect().top < innerHeight).every(i => i.complete && i.naturalWidth > 0) })).catch(() => ({}));
-  ok(off.v === '4.1.0' && off.n > 0 && off.imgs, L + 'hors ligne : appli, données et photos disponibles');
+  ok(off.v === '4.1.1' && off.n > 0 && off.imgs, L + 'hors ligne : appli, données et photos disponibles');
   await ctx.setOffline(false);
   ok(errs.length === 0, L + 'aucune erreur JavaScript' + (errs.length ? ' : ' + errs.join(' | ') : ''));
   await ctx.close();
@@ -224,7 +231,7 @@ async function updateRun(browser) {
   await page.reload(); await page.waitForFunction(() => window.BOOTED === 2 || window.BOOTED === true);
   await page.waitForFunction(() => !document.getElementById('splash'), null, { timeout: 6000 }).catch(() => {});
   const after = await page.evaluate(() => ({ v: VERSION, n: S.ev.length, seq: S.seq, g: S.products.filter(x => x.name === 'Guinness 33 cl')[0].price, chain: verifyChain().bad.length, caches: [] }));
-  ok(before.v === '4.0.1' && after.v === '4.1.0', 'service worker : passage de ' + before.v + ' à ' + after.v);
+  ok(before.v === '4.0.1' && after.v === '4.1.1', 'service worker : passage de ' + before.v + ' à ' + after.v);
   ok(after.n === before.n && after.seq === before.seq && after.chain === 0, 'aucune perte : ' + after.n + ' opérations, factures et chaîne intactes');
   ok(after.g === 750, 'prix saisi par la gérante conservé après mise à jour (Guinness 750 F)');
   await ctx.close();

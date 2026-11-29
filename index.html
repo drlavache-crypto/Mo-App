@@ -469,7 +469,7 @@ html.light button:focus-visible,html.light .btn:focus-visible{outline-color:var(
 <script>
 'use strict';
 (function(){try{var f=document.createElement('div');f.style.display='flex';f.style.flexDirection='column';f.style.rowGap='1px';f.appendChild(document.createElement('div'));f.appendChild(document.createElement('div'));document.documentElement.appendChild(f);var ok=f.scrollHeight===1;f.parentNode.removeChild(f);if(!ok)document.documentElement.className+=' nofg'}catch(e){}})();
-var VERSION='4.1.0';
+var VERSION='4.1.1';
 var KEY='moapp.v1';
 var DEFCATS=[{id:'biere',name:'Bières',look:'bottle'},{id:'sucrerie',name:'Sodas',look:'can'},{id:'energisant',name:'Énergisants',look:'can'},{id:'eau',name:'Eaux',look:'water'},{id:'plat',name:'Plats du jour',look:'plate'},{id:'autre',name:'Autres',look:'glass'}];
 var LOOKS=[['bottle','Bouteille'],['can','Canette'],['water','Eau'],['plate','Assiette'],['glass','Verre'],['flacon','Flacon'],['service','Prestation'],['bag','Article']];
@@ -478,11 +478,10 @@ var PRESETS=[
 ['La Béninoise','biere','#2e8b3e','bénin, béninoise'],['Pils Bénin','biere','#d9a400','pile, pils'],['Castel Beer','biere','#1f5fa8','castel'],['Flag','biere','#c0392b','flag'],['Beaufort','biere','#2a7a55','beaufort'],['Doppel Munich','biere','#7a1f2b','double, munich'],['Doppel Brune','biere','#6b4226','brune'],['EKU Bavaria','biere','#b8860b','écu, bavière'],['Petite Guinness','biere','#c9a227','petite génie, petite noire'],['Guinness (grande)','biere','#c9a227','grande génie, grande noire, génie, noire'],
 ['Coca-Cola','sucrerie','#d4161c','coca, cola'],['Fanta Orange','sucrerie','#ff8a00','orange'],['Fanta Cocktail','sucrerie','#e0457b','cocktail'],['Sprite','sucrerie','#1aa35a','sprite'],['Fizzi Pamplemousse','sucrerie','#ff6f61','pamplemousse'],['YouZou','sucrerie','#e6c229','youyou'],['World Cola','sucrerie','#8b1a1a','monde'],
 ['Eau Possotomè (petite)','eau','#3fa7ff','petite eau, eau'],['Eau Possotomè (grande)','eau','#2b7fd1','grande eau'],
-['Pizza','plat','#c9502a','pizza',''],['Chawarma','plat','#b57b45','chawarma, shawarma',''],['Burger','plat','#8b3a1a','burger',''],
-['Omelette garnie','plat','#e2a646','omelette garnie',''],['Spaghetti omelette','plat','#d79a3e','spaghetti omelette, omelette spaghetti','cat/plat-spaghetti-omelette.jpg'],
-['Coquillettes saucisses ou viande','plat','#a66b40','coquillettes, saucisses, viande',''],['Amiwo','plat','#c9502a','amiwo, ami',''],
-['Akassa sauce moyo','plat','#b54a36','akassa, moyo, monyo','cat/plat-akassa-moyo.jpg'],['Piron rouge piment vert','plat','#bb4b32','piron, piment vert','cat/plat-piron-rouge.jpg'],
-['Pâte noire sauce assrokouin','plat','#54453d','assrokouin, pâte noire, telibo','']
+['Pizza','plat','#c9502a','pizza','cat/plat-pizza.jpg'],['Chawarma','plat','#b57b45','chawarma, shawarma','cat/plat-chawarma.jpg'],['Burger','plat','#8b3a1a','burger','cat/plat-burger.jpg'],
+['Omelette garnie','plat','#e2a646','omelette garnie','cat/plat-omelette-garnie.jpg'],['Spaghetti omelette','plat','#d79a3e','spaghetti omelette, omelette spaghetti','cat/plat-spaghetti-omelette.jpg'],
+['Coquillettes saucisses ou viande','plat','#a66b40','coquillettes, saucisses, viande','cat/plat-coquillettes.jpg'],['Amiwo','plat','#c9502a','amiwo, ami','cat/plat-amiwo.jpg'],
+['Akassa sauce moyo','plat','#b54a36','akassa, moyo, monyo','cat/plat-akassa-moyo.jpg'],['Piron rouge piment vert','plat','#bb4b32','piron, piment vert','cat/plat-piron-rouge.jpg']
 ];
 /* ===== Catalogue boissons V4 : source unique = catalogue SOBEBRA fourni (diapositives 2 à 4).
    [gamme, catégorie, photo, mots pour la dictée, [[format, prix conseillé SOBEBRA FCFA]]]
@@ -518,7 +517,7 @@ var PHOTO_SRC={
 'beaufort-lager':'SOBEBRA, catalogue visuel fourni','castel-beer':'SOBEBRA, catalogue visuel fourni','doppel-munich':'SOBEBRA, catalogue visuel fourni','eku-bavaria':'SOBEBRA, catalogue visuel fourni','flag-speciale':'SOBEBRA, catalogue visuel fourni','guinness':'SOBEBRA, catalogue visuel fourni','hagbe':'SOBEBRA, catalogue visuel fourni','imperial-tonic':'SOBEBRA, catalogue visuel fourni','la-beninoise-kankpe':'SOBEBRA, catalogue visuel fourni','pils':'SOBEBRA, catalogue visuel fourni','world-cola':'SOBEBRA, catalogue visuel fourni','youki-cocktail':'SOBEBRA, catalogue visuel fourni','youki-moka-cafe':'SOBEBRA, catalogue visuel fourni','youki-pamplemousse':'SOBEBRA, catalogue visuel fourni','youki-tonic':'SOBEBRA, catalogue visuel fourni','youzou':'SOBEBRA, catalogue visuel fourni',
 'la-beninoise':'Photo fournie par l\'établissement (bouteille 65 cl)','xxl-energy':'SOBEBRA, page produit XXL Energy',
 'comtesse-citron-lime':'Comercoo, fiche produit Comtesse O de Fruits 40 cl','fifa':'Comercoo, fiche produit FIFA','kwabo-citron':'Comercoo, fiche produit Kwabo (étiquette « Kuwabo ») citron 1 L',
-'plat-akassa-moyo':'Wikimedia Commons, « Monyo ou Moyo d\'Akassa » (licence libre)','plat-piron-rouge':'Wikimedia Commons, « Piron ou Èba rouge accompagné de viande et du piment » (licence libre)','plat-spaghetti-omelette':'Wikimedia Commons, « Spaghetti omelet with bacon » (licence libre)'};
+'plat-akassa-moyo':'Wikimedia Commons, « Monyo ou Moyo d\'Akassa » (licence libre)','plat-piron-rouge':'Wikimedia Commons, « Piron ou Èba rouge accompagné de viande et du piment » (licence libre)','plat-spaghetti-omelette':'Wikimedia Commons, « Spaghetti omelet with bacon » (licence libre)','plat-pizza':'Wolt (photo de menu, joelguellerphotography) — usage personnel','plat-chawarma':'spicyfreshchicken.com — usage personnel','plat-burger':'takeapp (boutique en ligne) — usage personnel','plat-amiwo':'banque d\'images (recettesafricaines.com) — usage personnel','plat-coquillettes':'blog Squarespace — usage personnel','plat-omelette-garnie':'photo de référence (source non indiquée) — usage personnel'};
 function photoKey(ph){var m=/^cat\/(?:t\/)?([\w-]+)\.jpg$/.exec(ph||'');return m?m[1]:''}
 function thumbOf(ph){var k=photoKey(ph);return k?'cat/t/'+k+'.jpg':ph}
 function catalogueGroups(){return SOBEBRA.concat(BAR_EXTRAS)}
@@ -600,6 +599,8 @@ function migrate(s){
   DEFCATS.forEach(function(c){if(!s.cats.some(function(x){return x.id===c.id}))s.cats.push({id:c.id,name:c.name,look:c.look})});
   if(!s.settings.sbPrices){(s.products||[]).forEach(function(p){if(p.src==='sobebra'&&!p.price&&p.ref)p.price=p.ref});s.settings.sbPrices=1}
   if(!s.settings.photosV410){var ex=['plat-pizza','plat-chawarma','plat-burger','plat-amiwo','plat-coquillettes','plat-omelette-garnie','plat-assrokouin','coca-cola'];(s.products||[]).forEach(function(p){if(ex.indexOf(photoKey(p.photo))>=0)p.photo=''});if(!s.settings.tagline||s.settings.tagline==='Chaque vente comptée, chaque franc retrouvé.')s.settings.tagline='';s.settings.photosV410=1}
+  if(!s.settings.foodPhotosV411){var FP={'Pizza':'cat/plat-pizza.jpg','Chawarma':'cat/plat-chawarma.jpg','Burger':'cat/plat-burger.jpg','Amiwo':'cat/plat-amiwo.jpg','Coquillettes saucisses ou viande':'cat/plat-coquillettes.jpg','Omelette garnie':'cat/plat-omelette-garnie.jpg','Spaghetti omelette':'cat/plat-spaghetti-omelette.jpg','Akassa sauce moyo':'cat/plat-akassa-moyo.jpg','Piron rouge piment vert':'cat/plat-piron-rouge.jpg'};(s.products||[]).forEach(function(p){if(!p.photo&&FP[p.name])p.photo=FP[p.name]});s.settings.foodPhotosV411=1}
+  if(!s.settings.noAssrokouinV411){(s.products||[]).forEach(function(p){if(/assrokouin/i.test(p.name)){p.active=false;s.cart=(s.cart||[]).filter(function(l){return l.pid!==p.id})}});s.settings.noAssrokouinV411=1}
   if(!s.settings.removeHagbeV403){s.cart=s.cart||[];(s.products||[]).forEach(function(p){if(norm(p.grp)==='hagbe'||norm(p.name).indexOf('hagbe')===0){p.active=false;s.cart=s.cart.filter(function(l){return l.pid!==p.id})}});s.settings.removeHagbeV403=1}
   if(!s.settings.priceProfileV402){
     (s.products||[]).forEach(function(p){if(p.src!=='sobebra')return;var g=SOBEBRA.filter(function(x){return norm(x[0])===norm(p.grp)})[0];if(!g)return;var f=g[4].filter(function(x){return norm(x[0])===norm(p.fmt)})[0];if(!f)return;var over=barPrice(g,f[0]);if(over!==null&&p.price===p.ref)p.price=over;p.ref=f[1]});

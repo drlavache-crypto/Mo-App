@@ -1,4 +1,4 @@
-# Mo’App 4.1.0 — Relevé des prix (29/11/2026)
+# Mo’App 4.1.1 — Relevé des prix (29/11/2026)
 
 Prix de vente = prix appliqués par défaut dans l’application (modifiables par la gérante : Réglages → Gérer la carte → Tous les prix, ou fiche produit → Modifier).
 Prix de référence = prix conseillé au détail du catalogue visuel SOBEBRA fourni (vérifié le 29/11/2026), conservé à part et modifiable.
@@ -54,7 +54,8 @@ Prix de référence = prix conseillé au détail du catalogue visuel SOBEBRA fou
 | Plats du jour | Omelette garnie | — | — | **À saisir** (aucun prix fourni) |
 | Plats du jour | Piron rouge piment vert | — | — | **À saisir** (aucun prix fourni) |
 | Plats du jour | Pizza | — | — | **À saisir** (aucun prix fourni) |
-| Plats du jour | Pâte noire sauce assrokouin | — | — | **À saisir** (aucun prix fourni) |
 | Plats du jour | Spaghetti omelette | — | — | **À saisir** (aucun prix fourni) |
 
 Hagbè 50 cl : retiré du catalogue actif (référence 400 F) ; les anciennes ventes restent dans les factures et l’historique.
+
+Pâte noire sauce assrokouin : retirée de la carte (4.1.1).

@@ -251,7 +251,7 @@ async function shot(page, name) { if (SHOTS) await page.screenshot({ path: SHOTS
   await page.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: 10000 }).catch(() => {});
   await sleep(1500);
   const cached = await page.evaluate(async () => { var c = await caches.open('moapp-v' + VERSION); var ks = (await c.keys()).map(r => r.url); return { cat: ks.filter(u => /\/cat\//.test(u)).length, lib: ks.some(u => /html2canvas/.test(u)) } });
-  ok(cached.cat === 48 && cached.lib, 'cache : 24 photos × 2 tailles + module de capture (' + cached.cat + ')');
+  ok(cached.cat === 60 && cached.lib, 'cache : 30 photos × 2 tailles + module de capture (' + cached.cat + ')');
   await ctx.setOffline(true);
   await page.reload(); await page.waitForFunction(() => window.BOOTED === 2, null, { timeout: 8000 });
   const off = await page.evaluate(() => new Promise(r => { var i = new Image(); i.onload = () => r(true); i.onerror = () => r(false); i.src = 'cat/guinness.jpg'; }));

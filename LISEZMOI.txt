@@ -1,4 +1,4 @@
-MoApp v4.1.0 — mise en service : catalogue final, prix imposés + référence, photos auditées (compatible iPad iOS 12)
+MoApp v4.1.1 — photos des plats remises (usage personnel), assrokouin retiré (compatible iPad iOS 12)
 =============================
 Caisse de bar hors ligne : ventes, factures numérotées et scellées, boucle Gérante → Serveuse → Client → Serveuse → Gérante,
 stock, point du soir au patron, dictée vocale optionnelle. Android, iPhone, iPad, PC (Chrome / Edge / Safari).

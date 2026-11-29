@@ -1,4 +1,4 @@
-# Mo’App 4.1.0 — Sources des photos (vérifiées le 29/11/2026)
+# Mo’App 4.1.1 — Sources des photos (vérifiées le 29/11/2026)
 
 Chaque photo publiée est une photo réelle. Les originaux sont dans `photos-sources/` (dimensions natives, jamais agrandis). L’application utilise une version d’affichage (≤ 1200 px, réduite seulement si l’original est plus grand) et une vignette (≤ 360 px), toutes deux disponibles hors ligne. Aucune image n’est présentée comme « UHD ».
 
@@ -29,25 +29,23 @@ Chaque photo publiée est une photo réelle. Les originaux sont dans `photos-sou
 | youki-tonic.jpg | Youki Tonic PET 30 cl, Youki Tonic PET 50 cl | SOBEBRA, catalogue visuel fourni | 1000×1000 | Publiée — < 2000 px natifs |
 | youzou.jpg | YouZou 30 cl, YouZou 50 cl, YouZou PET 1,5 L | SOBEBRA, catalogue visuel fourni | 546×742 | Publiée — résolution native modeste (source plus nette souhaitable) |
 
-## Photos de la maquette 4.0.3 écartées (non publiées)
+## Photos de plats remises en 4.1.1 (décision de Lordy : usage personnel)
 
-| Photo | Source indiquée | Raison |
+| Photo | Source indiquée | Remarque |
 |---|---|---|
-| plat-pizza.jpg | Wolt (photographe « joelguellerphotography ») | Droits d’un photographe/restaurant, non transférés |
-| plat-chawarma.jpg | spicyfreshchicken.com | Droits d’un restaurant ; plateau, pas un chawarma roulé |
-| plat-burger.jpg | takeapp (boutique en ligne) | Droits d’un commerçant tiers |
-| plat-amiwo.jpg | banque d’images (supabase « library ») | Origine invérifiable, rendu très probablement généré |
-| plat-coquillettes.jpg | blog Squarespace | Droits d’un auteur tiers |
+| plat-pizza.jpg | Wolt (photographe « joelguellerphotography ») | Droits du photographe : usage personnel uniquement |
+| plat-chawarma.jpg | spicyfreshchicken.com | Plateau plutôt qu’un chawarma roulé |
+| plat-burger.jpg | takeapp | Usage personnel uniquement |
+| plat-amiwo.jpg | banque d’images (recettesafricaines.com) | Rendu possiblement généré |
+| plat-coquillettes.jpg | blog Squarespace | Usage personnel uniquement |
 | plat-omelette-garnie.jpg | non indiquée | Source inconnue |
-| plat-assrokouin.jpg | visiter-le-benin.com | Droits d’un site tiers ; la pâte montrée n’est pas une pâte noire de cossettes |
 
-## Photos manquantes — à fournir (photo réelle, idéalement ≥ 2000 px, prise par l’établissement)
+Le plat « Pâte noire sauce assrokouin » est **retiré de la carte** (demande de Lordy) ; sa photo n’est plus publiée.
 
-- Coca-Cola (formats 33 cl et 50 cl) : aucune photo fournie.
-- Pizza, Chawarma, Burger, Amiwo, Coquillettes saucisses ou viande, Omelette garnie, Pâte noire sauce assrokouin : photos de vos propres assiettes.
-- La Béninoise 33 cl et canette 33 cl : la seule photo fournie montre la bouteille 65 cl.
+## Photo manquante
 
-En attendant, l’application affiche « Photo à fournir » (jamais une illustration ni la photo d’un autre produit). La gérante peut ajouter la photo directement : fiche produit → Modifier → Prendre une photo.
+- **Coca-Cola** (33 cl et 50 cl) : aucune photo fournie → « Photo à fournir ». Envoyer une photo réelle de la bouteille (ou la prendre depuis l’appli : fiche produit → Modifier → Prendre une photo).
+- La Béninoise 33 cl et canette 33 cl : la photo utilisée est celle de la bouteille 65 cl.
 
 ## Droits
 

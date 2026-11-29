@@ -1,4 +1,4 @@
-# Mo’App 4.1.0 — Résultats des tests (29/11/2026)
+# Mo’App 4.1.1 — Résultats des tests (29/11/2026)
 
 ## Ce qui a réellement été testé
 - **Moteur** : Chromium 153 (Playwright), sur le poste de travail cloud. **Pas de WebKit/Safari** : le moteur WebKit de Playwright n’a pas pu être téléchargé (accès réseau refusé).
@@ -10,7 +10,7 @@
 |---|---|---|
 | tests/test_memoire.js | mémoire, saturation, reprise, hors ligne | 24 / 24 |
 | tests/test_v4.js | catalogue, formats, factures, gérante, horloge, capture, clôtures, usine | 69 / 69 |
-| tests/test_final.js | prix du brief, photos, Hagbè, 8 appareils émulés, mise à jour 4.0.1 → 4.1.0 | voir ci-dessous |
+| tests/test_final.js | prix du brief, photos, Hagbè, plats, 8 appareils émulés, mise à jour 4.0.1 → 4.1.1 | 193 / 193 |
 
 Contrôles statiques : script de l’appli et service worker analysés en ES5 strict (compatibilité Safari 12) sans erreur.
 
@@ -23,12 +23,15 @@ OK    Beaufort 33 cl : vente 400 F, référence 500 F conservée
 OK    Hagbè absent du catalogue actif
 OK    Eku (33 cl) et Doppel (50 cl) : un seul format
 OK    catégories : Bières, Sodas, Énergisants, Eaux, Plats du jour, Autres
-OK    23 photos : version d'affichage et vignette chargées
+OK    29 photos : version d'affichage et vignette chargées
 OK    chaque photo publiée a son original dans photos-sources/
 OK    tailles : vignettes ≤ 360 px, affichage ≤ 1200 px (réductions seulement)
-OK    sans photo fidèle exploitable → « Photo à fournir » : Coca-Cola 33 cl, Coca-Cola 50 cl, Pizza, Chawarma, Burger, Omelette garnie, Coquillettes saucisses ou viande, Amiwo, Pâte noire sauce assrokouin
-OK    écran Vendre : 23 photos affichées, aucune en échec
-OK    écran Vendre : produits sans photo signalés « Photo à fournir » (8), aucune illustration de remplacement
+OK    seul le Coca-Cola reste sans photo (« Photo à fournir ») : Coca-Cola 33 cl, Coca-Cola 50 cl
+OK    plat « pâte noire sauce assrokouin » retiré de la carte
+OK    les 9 plats ont leur photo, chargée en vignette et en grand
+OK    appareil déjà en 4.1.0 : photos des 9 plats remises automatiquement
+OK    écran Vendre : 29 photos affichées, aucune en échec
+OK    écran Vendre : Coca-Cola signalé « Photo à fournir » (1 tuile), aucune illustration de remplacement
 OK    fiche produit : prix de vente 400 F et référence 500 F affichés séparément
 OK    fiche produit : autres formats de la gamme cliquables
 OK    photo agrandie (350 px natifs) avec sa source
@@ -73,7 +76,7 @@ OK    [iPhone 13 portrait] factures à encaisser visibles
 OK    [iPhone 13 portrait] facture encaissée : cachet « PAYÉE »
 OK    [iPhone 13 portrait] fiche serveuse : ses ventes
 OK    [iPhone 13 portrait] fiche produit : formats, prix, stock, ventes et vendeurs
-OK    [iPhone 13 portrait] capture d'écran produite (MoApp_capture_29-11-2026_16h41m14.png)
+OK    [iPhone 13 portrait] capture d'écran produite (MoApp_capture_29-11-2026_16h59m57.png)
 OK    [iPhone 13 portrait] point provisoire : envoi WhatsApp, e-mail, Telegram proposés
 OK    [iPhone 13 portrait] WhatsApp : message préparé et ouvert seulement au toucher (aucun envoi automatique)
 OK    [iPhone 13 portrait] clôture étape 1 : point par personne
@@ -93,7 +96,7 @@ OK    [iPhone 13 paysage] factures à encaisser visibles
 OK    [iPhone 13 paysage] facture encaissée : cachet « PAYÉE »
 OK    [iPhone 13 paysage] fiche serveuse : ses ventes
 OK    [iPhone 13 paysage] fiche produit : formats, prix, stock, ventes et vendeurs
-OK    [iPhone 13 paysage] capture d'écran produite (MoApp_capture_29-11-2026_16h41m25.png)
+OK    [iPhone 13 paysage] capture d'écran produite (MoApp_capture_29-11-2026_17h00m07.png)
 OK    [iPhone 13 paysage] point provisoire : envoi WhatsApp, e-mail, Telegram proposés
 OK    [iPhone 13 paysage] WhatsApp : message préparé et ouvert seulement au toucher (aucun envoi automatique)
 OK    [iPhone 13 paysage] clôture étape 1 : point par personne
@@ -114,7 +117,7 @@ OK    [Android Pixel 7 portrait] factures à encaisser visibles
 OK    [Android Pixel 7 portrait] facture encaissée : cachet « PAYÉE »
 OK    [Android Pixel 7 portrait] fiche serveuse : ses ventes
 OK    [Android Pixel 7 portrait] fiche produit : formats, prix, stock, ventes et vendeurs
-OK    [Android Pixel 7 portrait] capture d'écran produite (MoApp_capture_29-11-2026_16h41m41.png)
+OK    [Android Pixel 7 portrait] capture d'écran produite (MoApp_capture_29-11-2026_17h00m21.png)
 OK    [Android Pixel 7 portrait] point provisoire : envoi WhatsApp, e-mail, Telegram proposés
 OK    [Android Pixel 7 portrait] WhatsApp : message préparé et ouvert seulement au toucher (aucun envoi automatique)
 OK    [Android Pixel 7 portrait] clôture étape 1 : point par personne
@@ -134,7 +137,7 @@ OK    [Android Pixel 7 paysage] factures à encaisser visibles
 OK    [Android Pixel 7 paysage] facture encaissée : cachet « PAYÉE »
 OK    [Android Pixel 7 paysage] fiche serveuse : ses ventes
 OK    [Android Pixel 7 paysage] fiche produit : formats, prix, stock, ventes et vendeurs
-OK    [Android Pixel 7 paysage] capture d'écran produite (MoApp_capture_29-11-2026_16h41m52.png)
+OK    [Android Pixel 7 paysage] capture d'écran produite (MoApp_capture_29-11-2026_17h00m31.png)
 OK    [Android Pixel 7 paysage] point provisoire : envoi WhatsApp, e-mail, Telegram proposés
 OK    [Android Pixel 7 paysage] WhatsApp : message préparé et ouvert seulement au toucher (aucun envoi automatique)
 OK    [Android Pixel 7 paysage] clôture étape 1 : point par personne
@@ -155,7 +158,7 @@ OK    [Android Galaxy S9+ portrait] factures à encaisser visibles
 OK    [Android Galaxy S9+ portrait] facture encaissée : cachet « PAYÉE »
 OK    [Android Galaxy S9+ portrait] fiche serveuse : ses ventes
 OK    [Android Galaxy S9+ portrait] fiche produit : formats, prix, stock, ventes et vendeurs
-OK    [Android Galaxy S9+ portrait] capture d'écran produite (MoApp_capture_29-11-2026_16h42m09.png)
+OK    [Android Galaxy S9+ portrait] capture d'écran produite (MoApp_capture_29-11-2026_17h00m46.png)
 OK    [Android Galaxy S9+ portrait] point provisoire : envoi WhatsApp, e-mail, Telegram proposés
 OK    [Android Galaxy S9+ portrait] WhatsApp : message préparé et ouvert seulement au toucher (aucun envoi automatique)
 OK    [Android Galaxy S9+ portrait] clôture étape 1 : point par personne
@@ -204,9 +207,9 @@ OK    [iPad (7e gén.) paysage] clôture sans comptage confirmée
 OK    [iPad (7e gén.) paysage] journée clôturée, récapitulatif global généré
 OK    [iPad (7e gén.) paysage] hors ligne : appli, données et photos disponibles
 OK    [iPad (7e gén.) paysage] aucune erreur JavaScript
-OK    service worker : passage de 4.0.1 à 4.1.0
+OK    service worker : passage de 4.0.1 à 4.1.1
 OK    aucune perte : 2 opérations, factures et chaîne intactes
 OK    prix saisi par la gérante conservé après mise à jour (Guinness 750 F)
 
-Résultat : 190 réussis, 0 échoués
+Résultat : 193 réussis, 0 échoués
 ```

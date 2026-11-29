@@ -1,4 +1,4 @@
-MoApp v3.0.2 — version finale (compatible iPad iOS 12)
+MoApp v3.1.0 — version de livraison (thèmes jour/nuit, compatible iPad iOS 12)
 =============================
 Caisse de bar hors ligne : ventes, factures numérotées et scellées, boucle Gérante → Serveuse → Client → Serveuse → Gérante,
 stock, point du soir au patron, dictée vocale optionnelle. Android, iPhone, iPad, PC (Chrome / Edge / Safari).

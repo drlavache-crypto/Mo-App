@@ -89,8 +89,8 @@ label.lb{display:block;font-size:12.5px;color:var(--mut);margin:14px 0 7px;lette
 .tile{position:relative;background:linear-gradient(180deg,#1a1e28,#13161d);border:1px solid var(--ln);border-radius:18px;padding:10px 8px 11px;text-align:center;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;align-items:center;overflow:hidden}
 .tile:before{content:"";position:absolute;left:50%;top:14px;width:90px;height:90px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,var(--glow,rgba(214,176,106,.18)),transparent 70%)}
 .tile .art{position:relative;width:76px;height:92px;display:flex;align-items:flex-end;justify-content:center}
-.tile .art img{width:80px;height:92px;object-fit:cover;border-radius:13px;box-shadow:0 6px 14px rgba(0,0,0,.4)}
-.tile .nm{font-weight:650;font-size:13px;line-height:1.2;margin-top:8px;min-height:31px;display:flex;align-items:center;letter-spacing:-.1px}
+.tile .art img{width:80px;height:92px;object-fit:contain;border-radius:13px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.38))}
+.tile .art.img-missing:after{content:"Photo indisponible";font-size:9px;line-height:1.1;color:var(--mut2);align-self:center}.tile .nm{font-weight:650;font-size:13px;line-height:1.2;margin-top:8px;min-height:31px;display:flex;align-items:center;letter-spacing:-.1px}
 .tile .pr{margin-top:6px;font-size:12.5px;font-weight:750;padding:4px 10px;border-radius:99px;background:rgba(214,176,106,.12);color:var(--gold2)}
 .tile .pr.no{background:var(--redb);color:var(--red)}
 .tile .q{position:absolute;top:8px;right:8px;min-width:28px;height:28px;padding:0 7px;border-radius:99px;background:var(--gold);color:#1a1205;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 4px 10px rgba(0,0,0,.4)}
@@ -349,12 +349,12 @@ h2{letter-spacing:-.3px}
 .nofg .pill>*+*{margin-left:6px}
 @media(max-width:720px){.pill .dt{display:none}}
 @media(max-width:560px){.pill .pl1{display:none}}
-@media(max-width:440px){.icb{width:42px;height:42px}}
+@media(max-width:440px){.icb{width:44px;height:44px}}
 @media(max-width:400px){.pill .pl,.pill .sep{display:none}.logo{display:none}}
 .tile .fm{font-size:11.5px;color:var(--mut);margin-top:2px;font-weight:650}
 .tile.grp .fm{color:var(--gold2)}
 .art img.pk,img.pk{object-fit:contain;background:#fff;padding:3px}
-.tile .art img.pk{width:76px;height:92px;box-shadow:0 4px 12px rgba(0,0,0,.22)}
+.tile .art img.pk{width:76px;height:92px;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.2))}
 .fmart{width:90px;height:110px;display:flex;align-items:flex-end;justify-content:center;margin-right:14px;flex:none}
 .fmart img{max-width:90px;max-height:110px;border-radius:12px}
 .fmlist{margin-top:14px}
@@ -445,6 +445,20 @@ html.light button:focus-visible,html.light .btn:focus-visible{outline-color:var(
 .rp .rpi{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#6b655b;font-family:Inter,system-ui,sans-serif}
 .rp small{font-size:10.5px;color:#6b655b;margin-top:4px}
 .rp b{font-size:12.5px;font-family:Inter,system-ui,sans-serif}
+
+/* ===== v4.1 ===== */
+@media(max-width:480px){.logo,.sub{display:none}}
+.icb{flex:none}.btn.sm{min-height:44px}
+@media(max-width:360px){.hd .icb{width:44px;height:44px}.thm,.cap{margin-left:4px}.hd>.icb:last-child{margin-left:4px!important}.pill{padding:7px 8px}}
+.nophoto{width:100%;height:100%;min-height:46px;border-radius:12px;border:1.5px dashed var(--ln2);background:var(--s3);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--mut)}
+.nophoto b{font-family:Manrope,'DM Sans',system-ui,sans-serif;font-size:18px;color:var(--nc);letter-spacing:.5px}
+.nophoto small{font-size:9.5px;line-height:1.1;margin-top:3px;padding:0 4px}
+.tile .art .nophoto{width:76px;height:92px}
+.zoomable{cursor:zoom-in}
+.pview{background:#fff;border-radius:16px;padding:8px;text-align:center;margin:8px 0}
+.pview img{max-width:100%;max-height:62vh;border-radius:10px}
+.kgnp{display:inline-flex;align-items:center;justify-content:center;width:34px;height:46px;border-radius:8px;margin-right:10px;border:1px dashed var(--ln2);font-size:7.5px;color:var(--mut);text-align:center;line-height:1.1}
+.chip.off{opacity:.55}
 </style>
 </head>
 <body>
@@ -455,21 +469,25 @@ html.light button:focus-visible,html.light .btn:focus-visible{outline-color:var(
 <script>
 'use strict';
 (function(){try{var f=document.createElement('div');f.style.display='flex';f.style.flexDirection='column';f.style.rowGap='1px';f.appendChild(document.createElement('div'));f.appendChild(document.createElement('div'));document.documentElement.appendChild(f);var ok=f.scrollHeight===1;f.parentNode.removeChild(f);if(!ok)document.documentElement.className+=' nofg'}catch(e){}})();
-var VERSION='4.0.1';
+var VERSION='4.1.0';
 var KEY='moapp.v1';
-var DEFCATS=[{id:'biere',name:'Bières',look:'bottle'},{id:'sucrerie',name:'Sodas',look:'can'},{id:'plat',name:'Plats',look:'plate'},{id:'autre',name:'Autres',look:'glass'}];
+var DEFCATS=[{id:'biere',name:'Bières',look:'bottle'},{id:'sucrerie',name:'Sodas',look:'can'},{id:'energisant',name:'Énergisants',look:'can'},{id:'eau',name:'Eaux',look:'water'},{id:'plat',name:'Plats du jour',look:'plate'},{id:'autre',name:'Autres',look:'glass'}];
 var LOOKS=[['bottle','Bouteille'],['can','Canette'],['water','Eau'],['plate','Assiette'],['glass','Verre'],['flacon','Flacon'],['service','Prestation'],['bag','Article']];
 var IC={edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>',swap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>',trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>'};
 var PRESETS=[
 ['La Béninoise','biere','#2e8b3e','bénin, béninoise'],['Pils Bénin','biere','#d9a400','pile, pils'],['Castel Beer','biere','#1f5fa8','castel'],['Flag','biere','#c0392b','flag'],['Beaufort','biere','#2a7a55','beaufort'],['Doppel Munich','biere','#7a1f2b','double, munich'],['Doppel Brune','biere','#6b4226','brune'],['EKU Bavaria','biere','#b8860b','écu, bavière'],['Petite Guinness','biere','#c9a227','petite génie, petite noire'],['Guinness (grande)','biere','#c9a227','grande génie, grande noire, génie, noire'],
 ['Coca-Cola','sucrerie','#d4161c','coca, cola'],['Fanta Orange','sucrerie','#ff8a00','orange'],['Fanta Cocktail','sucrerie','#e0457b','cocktail'],['Sprite','sucrerie','#1aa35a','sprite'],['Fizzi Pamplemousse','sucrerie','#ff6f61','pamplemousse'],['YouZou','sucrerie','#e6c229','youyou'],['World Cola','sucrerie','#8b1a1a','monde'],
 ['Eau Possotomè (petite)','eau','#3fa7ff','petite eau, eau'],['Eau Possotomè (grande)','eau','#2b7fd1','grande eau'],
-['Amiwo','plat','#c9502a','ami'],['Spaghetti','plat','#e2a646','spaghetti, spaghettis'],['Riz sauce','plat','#efe2c2','riz'],['Pâte (wɔ) sauce','plat','#ece3cc','pâte'],['Atassi','plat','#9a5a32','atlas'],['Poisson braisé','plat','#c46a2c','poisson'],['Poulet bicyclette','plat','#cf8a3c','poulet'],['Brochettes','plat','#8b3a1a','brochette, brochettes'],['Alloco','plat','#eea52e','allo, alo'],['Igname frite','plat','#f0cf75','frite, frites']
+['Pizza','plat','#c9502a','pizza',''],['Chawarma','plat','#b57b45','chawarma, shawarma',''],['Burger','plat','#8b3a1a','burger',''],
+['Omelette garnie','plat','#e2a646','omelette garnie',''],['Spaghetti omelette','plat','#d79a3e','spaghetti omelette, omelette spaghetti','cat/plat-spaghetti-omelette.jpg'],
+['Coquillettes saucisses ou viande','plat','#a66b40','coquillettes, saucisses, viande',''],['Amiwo','plat','#c9502a','amiwo, ami',''],
+['Akassa sauce moyo','plat','#b54a36','akassa, moyo, monyo','cat/plat-akassa-moyo.jpg'],['Piron rouge piment vert','plat','#bb4b32','piron, piment vert','cat/plat-piron-rouge.jpg'],
+['Pâte noire sauce assrokouin','plat','#54453d','assrokouin, pâte noire, telibo','']
 ];
 /* ===== Catalogue boissons V4 : source unique = catalogue SOBEBRA fourni (diapositives 2 à 4).
    [gamme, catégorie, photo, mots pour la dictée, [[format, prix conseillé SOBEBRA FCFA]]]
    Prix de vente = prix du catalogue fourni (décision du 29/11/2026), modifiables par la gérante. ===== */
-var CAT_SRC='Catalogue visuel SOBEBRA Bénin, prix conseillés au détail vérifiés le 29/11/2026';
+var CAT_SRC='Catalogue SOBEBRA + compléments du bar ; prix de référence 29/11/2026 et tarifs de l’établissement';
 var SOBEBRA=[
 ['Imperial Tonic','sucrerie','imperial-tonic','impérial, tonic impérial',[['Verre 30 cl',250]]],
 ['Youki Cocktail','sucrerie','youki-cocktail','cocktail, youki cocktail',[['30 cl',250],['50 cl',350],['PET 1,5 L',900]]],
@@ -486,9 +504,31 @@ var SOBEBRA=[
 ['Guinness','biere','guinness','guinness, génie',[['33 cl',700]]],
 ['Eku Bavaria','biere','eku-bavaria','eku, écu',[['33 cl',600]]],
 ['Doppel Munich','biere','doppel-munich','doppel, munich',[['50 cl',600]]],
-['Hagbè','biere','hagbe','hagbè, hagbe',[['50 cl',400]]],
 ['La Béninoise Kankpé','biere','la-beninoise-kankpe','kankpé, kankpe',[['33 cl',350],['65 cl',600]]]
 ];
+/* Compléments demandés pour cette carte : prix saisis par l'établissement, formats indépendants. */
+var BAR_EXTRAS=[
+['Coca-Cola','sucrerie','','coca, cola',[['33 cl',300],['50 cl',500]],'bar'],
+['Comtesse O de Fruits Citron-Lime','eau','comtesse-citron-lime','comtesse, citron lime',[['40 cl',600]],'bar'],
+['FIFA','eau','fifa','fifa, eau',[['1,5 L',500]],'bar'],
+['Kwabo Citron','eau','kwabo-citron','kwabo, citron',[['1 L',600]],'bar'],
+['XXL Energy','energisant','xxl-energy','xxl, energy',[['Verre consigné 30 cl',500],['PET 30 cl',600]],'bar']
+];
+var PHOTO_SRC={
+'beaufort-lager':'SOBEBRA, catalogue visuel fourni','castel-beer':'SOBEBRA, catalogue visuel fourni','doppel-munich':'SOBEBRA, catalogue visuel fourni','eku-bavaria':'SOBEBRA, catalogue visuel fourni','flag-speciale':'SOBEBRA, catalogue visuel fourni','guinness':'SOBEBRA, catalogue visuel fourni','hagbe':'SOBEBRA, catalogue visuel fourni','imperial-tonic':'SOBEBRA, catalogue visuel fourni','la-beninoise-kankpe':'SOBEBRA, catalogue visuel fourni','pils':'SOBEBRA, catalogue visuel fourni','world-cola':'SOBEBRA, catalogue visuel fourni','youki-cocktail':'SOBEBRA, catalogue visuel fourni','youki-moka-cafe':'SOBEBRA, catalogue visuel fourni','youki-pamplemousse':'SOBEBRA, catalogue visuel fourni','youki-tonic':'SOBEBRA, catalogue visuel fourni','youzou':'SOBEBRA, catalogue visuel fourni',
+'la-beninoise':'Photo fournie par l\'établissement (bouteille 65 cl)','xxl-energy':'SOBEBRA, page produit XXL Energy',
+'comtesse-citron-lime':'Comercoo, fiche produit Comtesse O de Fruits 40 cl','fifa':'Comercoo, fiche produit FIFA','kwabo-citron':'Comercoo, fiche produit Kwabo (étiquette « Kuwabo ») citron 1 L',
+'plat-akassa-moyo':'Wikimedia Commons, « Monyo ou Moyo d\'Akassa » (licence libre)','plat-piron-rouge':'Wikimedia Commons, « Piron ou Èba rouge accompagné de viande et du piment » (licence libre)','plat-spaghetti-omelette':'Wikimedia Commons, « Spaghetti omelet with bacon » (licence libre)'};
+function photoKey(ph){var m=/^cat\/(?:t\/)?([\w-]+)\.jpg$/.exec(ph||'');return m?m[1]:''}
+function thumbOf(ph){var k=photoKey(ph);return k?'cat/t/'+k+'.jpg':ph}
+function catalogueGroups(){return SOBEBRA.concat(BAR_EXTRAS)}
+function barPrice(g,f){
+  var v=fmtVol(f),nm=norm(g[0]);
+  if(nm==='beaufort lager'&&v===33)return 400;
+  if(g[1]==='sucrerie'&&v>0&&v<=33)return 300;
+  if(g[1]==='sucrerie'&&v===50)return 500;
+  return null;
+}
 var FMTS=['33 cl','50 cl','65 cl','Canette 33 cl','Verre 30 cl','Verre 50 cl','PET 30 cl','PET 50 cl','PET 1,5 L'];
 var OLD_DRINKS=['La Béninoise','Pils Bénin','Castel Beer','Flag','Beaufort','Doppel Munich','Doppel Brune','EKU Bavaria','Petite Guinness','Guinness (grande)','Coca-Cola','Fanta Orange','Fanta Cocktail','Sprite','Fizzi Pamplemousse','YouZou','World Cola','Eau Possotomè (petite)','Eau Possotomè (grande)'];
 function sbVoice(g,f,fi){
@@ -497,15 +537,16 @@ function sbVoice(g,f,fi){
   return w+' '+k+(fi===0?', '+g[3]:'');
 }
 function sbProduct(g,gi,f,fi){
-  return {id:'s'+gi+'f'+fi+uid(),name:g[0]+' '+f[0],grp:g[0],fmt:f[0],ref:f[1],cat:g[1],color:COLORS[gi%COLORS.length],price:f[1],photo:'cat/'+g[2]+'.jpg',track:true,active:true,uses:0,voice:sbVoice(g,f[0],fi),src:'sobebra'};
+  var source=g[5]||'sobebra',over=source==='sobebra'?barPrice(g,f[0]):null;
+  return {id:'s'+gi+'f'+fi+uid(),name:g[0]+' '+f[0],grp:g[0],fmt:f[0],ref:source==='sobebra'?f[1]:0,cat:g[1],color:COLORS[gi%COLORS.length],price:over===null?f[1]:over,photo:g[2]?'cat/'+g[2]+'.jpg':'',track:true,active:true,uses:0,voice:sbVoice(g,f[0],fi),src:source};
 }
-function catalogueProducts(){var out=[];SOBEBRA.forEach(function(g,gi){g[4].forEach(function(f,fi){out.push(sbProduct(g,gi,f,fi))})});return out}
+function catalogueProducts(){var out=[];catalogueGroups().forEach(function(g,gi){g[4].forEach(function(f,fi){out.push(sbProduct(g,gi,f,fi))})});return out}
 function fmtVol(f){var m=/(\d+(?:,\d+)?)\s*(cl|l)\b/i.exec(f||'');if(!m)return 0;var v=parseFloat(m[1].replace(',','.'));return m[2].toLowerCase()==='l'?v*100:v}
 function fmtSort(a,b){return (fmtVol(a.fmt)-fmtVol(b.fmt))||String(a.fmt||'').localeCompare(String(b.fmt||''))}
 function grpKey(p){return p&&p.grp?norm(p.grp)+'|'+p.cat:''}
 function grpMembers(k){return S.products.filter(function(p){return p.active&&grpKey(p)===k}).sort(fmtSort)}
 function cartQty(pid){return S.cart.reduce(function(a,l){return a+(l.pid===pid?l.qty:0)},0)}
-var SUGG=SOBEBRA.map(function(g){return g[0]}).concat(PRESETS.filter(function(p){return p[1]==='plat'}).map(function(p){return p[0]})).concat(['Glace','Arachides grillées','Akassa','Piron','Ablo','Agouti','Salade']);
+var SUGG=catalogueGroups().map(function(g){return g[0]}).concat(PRESETS.filter(function(p){return p[1]==='plat'}).map(function(p){return p[0]})).concat(['Glace','Arachides grillées','Ablo','Agouti','Salade']);
 var COLORS=['#2e8b3e','#d9a400','#1f5fa8','#c0392b','#7a1f2b','#e6c229','#ff8a00','#1aa35a','#3fa7ff','#c9502a','#8b3a1a','#9b59b6'];
 var AVC=['#f1d79c','#9ff0cc','#b4ccff','#fda4a4','#e9b8ff','#ffd29a','#a7e8f5'];
 
@@ -539,15 +580,15 @@ function avColor(s){var i=0;for(var k=0;k<s.name.length;k++)i+=s.name.charCodeAt
 
 /* ================= données ================= */
 function fresh(){
-  return {v:2,seq:0,lastHash:'00000000',settings:{bar:'',pin:'',alertMin:30,welcomed:false,lastBackup:0,patronTel:'',tagline:'',splash:true,sbPrices:1},
+  return {v:2,seq:0,lastHash:'00000000',settings:{bar:'',pin:'',alertMin:30,welcomed:false,lastBackup:0,patronTel:'',patronEmail:'',patronTelegram:'',tagline:'',splash:true,sbPrices:1},
     staff:[{id:uid(),name:'Gérante',role:'gerante',active:true},{id:uid(),name:'Nathalie',role:'serveuse',active:true},{id:uid(),name:'Rachel',role:'serveuse',active:true},{id:uid(),name:'Comptoir',role:'comptoir',active:true}],
-    products:catalogueProducts().concat(PRESETS.filter(function(p){return p[1]==='plat'}).map(function(p,i){return{id:'p'+i+uid(),name:p[0],cat:p[1],color:p[2],price:0,photo:'',track:false,active:true,uses:0,voice:p[3]||''}})),
+    products:catalogueProducts().concat(PRESETS.filter(function(p){return p[1]==='plat'}).map(function(p,i){return{id:'p'+i+uid(),name:p[0],cat:p[1],color:p[2],price:0,photo:p[4]||'',track:false,active:true,uses:0,voice:p[3]||''}})),
     days:[],ev:[],cart:[],cats:JSON.parse(JSON.stringify(DEFCATS)),ui:{tab:'vente',staff:null,cat:'tout',q:''}};
 }
 function ticketPayload(e){return [e.no,e.ts,e.staff,e.total,e.lines.map(function(l){return l.pid+'x'+l.qty+'@'+l.price}).join(';'),e.prev].join('|')}
 function migrate(s){
   if(!s||!s.ev)return null;
-  s.settings=s.settings||{};if(s.settings.patronTel==null)s.settings.patronTel='';
+  s.settings=s.settings||{};if(s.settings.patronTel==null)s.settings.patronTel='';if(s.settings.patronEmail==null)s.settings.patronEmail='';if(s.settings.patronTelegram==null)s.settings.patronTelegram='';
   (s.products||[]).forEach(function(p){if(p.voice==null){var pr=PRESETS.filter(function(x){return x[0]===p.name})[0];p.voice=pr?pr[3]:''}});
   if(s.v!==2){
     s.seq=0;s.lastHash='00000000';
@@ -555,7 +596,25 @@ function migrate(s){
     s.v=2;
   }
   if(!s.cats)s.cats=JSON.parse(JSON.stringify(DEFCATS));
+  if(!s.cats)s.cats=JSON.parse(JSON.stringify(DEFCATS));
+  DEFCATS.forEach(function(c){if(!s.cats.some(function(x){return x.id===c.id}))s.cats.push({id:c.id,name:c.name,look:c.look})});
   if(!s.settings.sbPrices){(s.products||[]).forEach(function(p){if(p.src==='sobebra'&&!p.price&&p.ref)p.price=p.ref});s.settings.sbPrices=1}
+  if(!s.settings.photosV410){var ex=['plat-pizza','plat-chawarma','plat-burger','plat-amiwo','plat-coquillettes','plat-omelette-garnie','plat-assrokouin','coca-cola'];(s.products||[]).forEach(function(p){if(ex.indexOf(photoKey(p.photo))>=0)p.photo=''});if(!s.settings.tagline||s.settings.tagline==='Chaque vente comptée, chaque franc retrouvé.')s.settings.tagline='';s.settings.photosV410=1}
+  if(!s.settings.removeHagbeV403){s.cart=s.cart||[];(s.products||[]).forEach(function(p){if(norm(p.grp)==='hagbe'||norm(p.name).indexOf('hagbe')===0){p.active=false;s.cart=s.cart.filter(function(l){return l.pid!==p.id})}});s.settings.removeHagbeV403=1}
+  if(!s.settings.priceProfileV402){
+    (s.products||[]).forEach(function(p){if(p.src!=='sobebra')return;var g=SOBEBRA.filter(function(x){return norm(x[0])===norm(p.grp)})[0];if(!g)return;var f=g[4].filter(function(x){return norm(x[0])===norm(p.fmt)})[0];if(!f)return;var over=barPrice(g,f[0]);if(over!==null&&p.price===p.ref)p.price=over;p.ref=f[1]});
+    s.settings.priceProfileV402=1;
+  }
+  if(!s.settings.barCatalogV402){
+    var names=(s.products||[]).map(function(p){return norm(p.name)});
+    BAR_EXTRAS.forEach(function(g,gi){g[4].forEach(function(f,fi){var nm=norm(g[0]+' '+f[0]);if(names.indexOf(nm)>=0)return;var p=sbProduct(g,100+gi,f,fi);p.id='bar'+gi+'f'+fi+uid();s.products.push(p);names.push(nm)})});
+    s.settings.barCatalogV402=1;
+  }
+  if(!s.settings.foodMenuV402){
+    var names2=(s.products||[]).map(function(p){return norm(p.name)});
+    PRESETS.filter(function(p){return p[1]==='plat'}).forEach(function(p,i){if(names2.indexOf(norm(p[0]))>=0)return;s.products.push({id:'food'+i+uid(),name:p[0],cat:p[1],color:p[2],price:0,photo:p[4]||'',track:false,active:true,uses:0,voice:p[3]||''});names2.push(norm(p[0]))});
+    s.settings.foodMenuV402=1;
+  }
   if(s.staff&&!s.staff.some(function(x){return x.role==='gerante'}))s.staff.unshift({id:uid(),name:'Gérante',role:'gerante',active:true});
   s.ui=s.ui||{};s.ui.q='';s.ui.cat=s.ui.cat||'tout';s.ui.tab=s.ui.tab||'vente';s.cart=s.cart||[];
   return s;
@@ -694,60 +753,9 @@ function initials(n){var w=String(n).replace(/\(.*?\)/g,'').trim().split(/\s+/);
 var gid=0;
 function art(p,h){
   h=h||92;
-  if(p.photo)return '<img src="'+p.photo+'" alt=""'+(String(p.photo).indexOf('cat/')===0?' class="pk"':'')+'>';
-  var c=p.color||'#d6b06a',t=esc(initials(p.name)),g='g'+(gid++),w,s;
-  var lk=catLook(p.cat);
-  if(lk==='bottle'){
-    var dark=/guinness|brune|doppel/i.test(p.name),gl=dark?['#2a150c','#4a2814','#1a0c06']:['#5a3208','#a8620f','#3c2005'];
-    w=Math.round(h*0.5);
-    s='<svg viewBox="0 0 50 100" width="'+w+'" height="'+h+'"><defs><linearGradient id="'+g+'a" x1="0" x2="1"><stop offset="0" stop-color="'+gl[2]+'"/><stop offset=".35" stop-color="'+gl[1]+'"/><stop offset=".6" stop-color="'+gl[0]+'"/><stop offset="1" stop-color="'+gl[2]+'"/></linearGradient><linearGradient id="'+g+'b" x1="0" x2="1"><stop offset="0" stop-color="'+c+'" stop-opacity=".75"/><stop offset=".4" stop-color="'+c+'"/><stop offset="1" stop-color="'+c+'" stop-opacity=".7"/></linearGradient><linearGradient id="'+g+'c" x1="0" x2="1"><stop offset="0" stop-color="#8d8d8d"/><stop offset=".5" stop-color="#f2f2f2"/><stop offset="1" stop-color="#7a7a7a"/></linearGradient></defs>'+
-      '<rect x="19" y="1" width="12" height="6" rx="1.5" fill="url(#'+g+'c)"/><path d="M19 7h12M19 5h12" stroke="#666" stroke-width=".5"/>'+
-      '<path d="M20 7h10v18c0 6 11 10 11 22v47a5 5 0 0 1-5 5H14a5 5 0 0 1-5-5V47c0-12 11-16 11-22z" fill="url(#'+g+'a)"/>'+
-      '<path d="M20 9h10v6H20z" fill="'+c+'" opacity=".85"/>'+
-      '<rect x="9" y="54" width="32" height="25" fill="url(#'+g+'b)"/><rect x="9" y="54" width="32" height="2" fill="#fff" opacity=".35"/><rect x="9" y="77" width="32" height="2" fill="#000" opacity=".25"/>'+
-      '<text x="25" y="70" font-size="9" font-weight="800" text-anchor="middle" fill="#fff" font-family="Arial" letter-spacing=".5">'+t+'</text>'+
-      '<path d="M14 50c0-8 3-12 7-15" stroke="#fff" stroke-opacity=".35" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x="13" y="58" width="2.5" height="34" rx="1.2" fill="#fff" opacity=".18"/>'+
-      '<g fill="#fff" opacity=".55"><circle cx="34" cy="44" r=".9"/><circle cx="31" cy="86" r=".8"/><circle cx="36" cy="90" r="1.1"/><circle cx="17" cy="88" r=".7"/><circle cx="35" cy="50" r=".6"/></g></svg>';
-  }else if(lk==='can'){
-    w=Math.round(h*0.55);
-    s='<svg viewBox="0 0 55 100" width="'+w+'" height="'+h+'"><defs><linearGradient id="'+g+'a" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".25" stop-color="#fff" stop-opacity=".25"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient><linearGradient id="'+g+'c" x1="0" x2="1"><stop offset="0" stop-color="#7d7d7d"/><stop offset=".35" stop-color="#f4f4f4"/><stop offset=".7" stop-color="#bdbdbd"/><stop offset="1" stop-color="#6d6d6d"/></linearGradient></defs>'+
-      '<path d="M10 9c0-3 3-5 6-5h23c3 0 6 2 6 5v2H10z" fill="url(#'+g+'c)"/><rect x="8" y="11" width="39" height="78" rx="5" fill="'+c+'"/><rect x="8" y="11" width="39" height="78" rx="5" fill="url(#'+g+'a)"/>'+
-      '<path d="M8 89h39v2c0 3-3 5-6 5H14c-3 0-6-2-6-5z" fill="url(#'+g+'c)"/><path d="M8 48c12-9 27 7 39-3v12c-12 10-27-6-39 3z" fill="#fff" opacity=".9"/>'+
-      '<text x="27.5" y="78" font-size="10" font-weight="900" text-anchor="middle" fill="#fff" font-family="Arial" letter-spacing=".5">'+t+'</text>'+
-      '<g fill="#fff" opacity=".6"><circle cx="40" cy="22" r="1"/><circle cx="16" cy="30" r=".8"/><circle cx="42" cy="66" r="1.2"/><circle cx="14" cy="82" r=".9"/></g></svg>';
-  }else if(lk==='water'){
-    w=Math.round(h*0.48);
-    s='<svg viewBox="0 0 48 100" width="'+w+'" height="'+h+'"><defs><linearGradient id="'+g+'a" x1="0" x2="1"><stop offset="0" stop-color="#9fd4ff" stop-opacity=".35"/><stop offset=".3" stop-color="#e8f6ff" stop-opacity=".7"/><stop offset=".6" stop-color="#9fd4ff" stop-opacity=".3"/><stop offset="1" stop-color="#5aa6e8" stop-opacity=".5"/></linearGradient></defs>'+
-      '<rect x="17" y="1" width="14" height="8" rx="2" fill="'+c+'"/><path d="M18 9h12v5c0 4 10 7 10 16v62a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5V30c0-9 10-12 10-16z" fill="url(#'+g+'a)" stroke="#bfe3ff" stroke-opacity=".5"/>'+
-      '<path d="M8 52h32v40a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5z" fill="#5fb3ff" opacity=".35"/><path d="M8 44h32M8 64h32M8 76h32" stroke="#fff" stroke-opacity=".3"/>'+
-      '<rect x="8" y="30" width="32" height="14" fill="'+c+'"/><text x="24" y="40" font-size="7.5" font-weight="900" text-anchor="middle" fill="#fff" font-family="Arial">'+t+'</text><rect x="12" y="48" width="2.5" height="42" rx="1" fill="#fff" opacity=".45"/></svg>';
-  }else if(lk==='plate'){
-    w=Math.round(h*1.05);
-    s='<svg viewBox="0 0 100 95" width="'+w+'" height="'+h+'"><defs><radialGradient id="'+g+'a" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d8d2c6"/></radialGradient><radialGradient id="'+g+'b" cx=".45" cy=".35" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="'+c+'" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient></defs>'+
-      '<ellipse cx="50" cy="66" rx="46" ry="22" fill="#000" opacity=".35"/><ellipse cx="50" cy="60" rx="46" ry="24" fill="url(#'+g+'a)"/><ellipse cx="50" cy="58" rx="34" ry="16" fill="#efe9de"/>'+
-      '<ellipse cx="48" cy="54" rx="26" ry="13" fill="'+c+'"/><ellipse cx="48" cy="54" rx="26" ry="13" fill="url(#'+g+'b)"/>'+
-      '<g fill="#000" opacity=".18"><circle cx="40" cy="52" r="3"/><circle cx="55" cy="57" r="2.5"/><circle cx="47" cy="49" r="2"/></g><g fill="#fff" opacity=".45"><circle cx="36" cy="50" r="1.6"/><circle cx="52" cy="50" r="1.2"/></g>'+
-      '<path d="M62 56c5-2 10 0 12 3" stroke="#2f8a3a" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="68" cy="52" r="3" fill="#e74c3c"/><circle cx="71" cy="49" r="1.2" fill="#2f8a3a"/></svg>';
-  }else if(lk==='flacon'){
-    w=Math.round(h*0.56);
-    s='<svg viewBox="0 0 56 100" width="'+w+'" height="'+h+'"><defs><linearGradient id="'+g+'a" x1="0" x2="1"><stop offset="0" stop-color="'+c+'" stop-opacity=".8"/><stop offset=".35" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="'+c+'"/><stop offset="1" stop-color="'+c+'" stop-opacity=".75"/></linearGradient><linearGradient id="'+g+'c" x1="0" x2="1"><stop offset="0" stop-color="#9a7b4f"/><stop offset=".5" stop-color="#f3dfb5"/><stop offset="1" stop-color="#8a6a3e"/></linearGradient></defs>'+
-      '<rect x="24" y="2" width="8" height="10" rx="2" fill="url(#'+g+'c)"/><path d="M18 12h20v8H18z" fill="url(#'+g+'c)"/><path d="M32 4h10" stroke="url(#'+g+'c)" stroke-width="3" stroke-linecap="round"/>'+
-      '<rect x="10" y="20" width="36" height="76" rx="12" fill="url(#'+g+'a)"/><rect x="16" y="48" width="24" height="22" rx="3" fill="#fff" opacity=".85"/><text x="28" y="63" font-size="8.5" font-weight="800" text-anchor="middle" fill="'+c+'" font-family="Arial">'+t+'</text><rect x="14" y="26" width="3" height="62" rx="1.5" fill="#fff" opacity=".45"/></svg>';
-  }else if(lk==='service'){
-    w=Math.round(h*0.9);
-    s='<svg viewBox="0 0 90 100" width="'+w+'" height="'+h+'"><defs><radialGradient id="'+g+'a" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".55" stop-color="'+c+'"/><stop offset="1" stop-color="'+c+'" stop-opacity=".85"/></radialGradient></defs>'+
-      '<circle cx="45" cy="50" r="38" fill="url(#'+g+'a)"/><circle cx="45" cy="50" r="38" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>'+
-      '<path d="M45 22l4.5 13.5L63 40l-13.5 4.5L45 58l-4.5-13.5L27 40l13.5-4.5z" fill="#fff"/><path d="M64 56l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#fff" opacity=".85"/><text x="45" y="80" font-size="10" font-weight="800" text-anchor="middle" fill="#fff" font-family="Arial">'+t+'</text></svg>';
-  }else if(lk==='bag'){
-    w=Math.round(h*0.82);
-    s='<svg viewBox="0 0 82 100" width="'+w+'" height="'+h+'"><defs><linearGradient id="'+g+'a" x1="0" x2="1"><stop offset="0" stop-color="'+c+'" stop-opacity=".85"/><stop offset=".45" stop-color="'+c+'"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>'+
-      '<path d="M28 30v-6a13 13 0 0 1 26 0v6" fill="none" stroke="'+c+'" stroke-width="4" stroke-linecap="round"/><path d="M14 30h54l-4 62a5 5 0 0 1-5 4.6H23a5 5 0 0 1-5-4.6z" fill="url(#'+g+'a)"/><path d="M14 30h54v6H14z" fill="#fff" opacity=".25"/>'+
-      '<text x="41" y="72" font-size="11" font-weight="800" text-anchor="middle" fill="#fff" font-family="Arial">'+t+'</text></svg>';
-  }else{
-    w=Math.round(h*0.6);
-    s='<svg viewBox="0 0 60 100" width="'+w+'" height="'+h+'"><defs><linearGradient id="'+g+'a" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient></defs><path d="M10 18h40l-5 72a5 5 0 0 1-5 5H20a5 5 0 0 1-5-5z" fill="url(#'+g+'a)" stroke="#fff" stroke-opacity=".4"/><path d="M13 40h34l-3.5 50H16.5z" fill="'+c+'" opacity=".9"/><text x="30" y="72" font-size="9" font-weight="900" text-anchor="middle" fill="#fff" font-family="Arial">'+t+'</text></svg>';
-  }
-  return s;
+  if(p.photo){var big=h>120,src=String(p.photo).indexOf('cat/')===0?(big?p.photo:thumbOf(p.photo)):p.photo;
+    return '<img src="'+esc(src)+'" alt="'+esc(p.name)+'" onerror="this.parentNode.classList.add(\'img-missing\');this.parentNode.removeChild(this)"'+(String(p.photo).indexOf('cat/')===0?' class="pk"':'')+'>';}
+  return '<div class="nophoto" style="--nc:'+(p.color||'#8a7a5a')+'"><b>'+esc(initials(p.name))+'</b><small>Photo à fournir</small></div>';
 }
 
 /* ================= feuilles, toasts, code ================= */
@@ -915,6 +923,7 @@ function newProdSheet(edit,repl,after,base){
     '<label class="lb">Format / contenance <span class="muted">(facultatif : 33 cl, 65 cl, canette…)</span></label><input class="in" id="fm" value="'+esc(fmt0)+'" placeholder="ex : 65 cl" autocomplete="off"><div class="chips" style="flex-wrap:wrap;margin-top:8px" id="fmc"></div>'+
     '<label class="lb">Catégorie</label><div id="catw"></div>'+
     '<label class="lb">Prix de vente</label><input class="in big n" id="pr" inputmode="numeric" value="'+(p.price||'')+'" placeholder="0"><div id="refw"></div>'+
+    '<label class="lb">Prix de référence <span class="muted">(catalogue fournisseur, facultatif)</span></label><input class="in n" id="rp" inputmode="numeric" value="'+(p.ref||'')+'" placeholder="—">'+
     '<label class="lb">Nom à l\'oral, pour la dictée (séparés par des virgules)</label><input class="in" id="vo" value="'+esc(p.voice||'')+'" placeholder="ex : bénin, béninoise">'+
     '<label class="row" style="margin:16px 0"><input type="checkbox" id="tr" '+(p.track?'checked':'')+' style="width:22px;height:22px;accent-color:#d6b06a"> <span>Suivre le stock de ce produit</span></label>'+
     '<button class="btn pri full" id="ok">Enregistrer</button>'+
@@ -929,7 +938,7 @@ function newProdSheet(edit,repl,after,base){
       function fmtChips(){
         var g=sbOf(sh.querySelector('#nm').value),cur=sh.querySelector('#fm').value.trim(),list=g?g[4].map(function(f){return f[0]}):FMTS;
         sh.querySelector('#fmc').innerHTML=(g?'<span class="muted small" style="width:100%;margin-bottom:4px">Formats confirmés au catalogue :</span>':'')+list.map(function(f){return '<button class="chip'+(norm(cur)===norm(f)?' on':'')+'" data-fx="'+esc(f)+'">'+esc(f)+'</button>'}).join('');
-        sh.querySelectorAll('[data-fx]').forEach(function(b){b.onclick=function(){var f=b.getAttribute('data-fx');sh.querySelector('#fm').value=f;var gg=sbOf(sh.querySelector('#nm').value),ff=gg?gg[4].filter(function(x){return x[0]===f})[0]:null;ref=ff?ff[1]:0;refUi();fmtChips()}});
+        sh.querySelectorAll('[data-fx]').forEach(function(b){b.onclick=function(){var f=b.getAttribute('data-fx');sh.querySelector('#fm').value=f;        var gg=sbOf(sh.querySelector('#nm').value),ff=gg?gg[4].filter(function(x){return x[0]===f})[0]:null;ref=ff?ff[1]:0;if(ref)sh.querySelector('#rp').value=ref;refUi();fmtChips()}});
       }
       fmtChips();refUi();
       sh.querySelector('#fm').oninput=function(){var g=sbOf(sh.querySelector('#nm').value),v=this.value.trim(),ff=g?g[4].filter(function(x){return norm(x[0])===norm(v)})[0]:null;ref=ff?ff[1]:0;refUi();fmtChips()};
@@ -948,7 +957,7 @@ function newProdSheet(edit,repl,after,base){
         if(!catById(cat))cat=(S.cats[0]||{id:'autre'}).id;
         var price=num(sh.querySelector('#pr').value);
         var target=edit||{id:'p'+uid(),uses:0};
-        target.name=nm;target.grp=fmv?bn:'';target.fmt=fmv;target.ref=fmv?ref:0;target.cat=cat;target.price=price;target.photo=photo;target.color=p.color;target.track=sh.querySelector('#tr').checked;target.active=true;target.voice=sh.querySelector('#vo').value.trim();
+        target.name=nm;target.grp=fmv?bn:'';target.fmt=fmv;target.ref=num(sh.querySelector('#rp').value)||0;target.cat=cat;target.price=price;target.photo=photo;target.color=p.color;target.track=sh.querySelector('#tr').checked;target.active=true;target.voice=sh.querySelector('#vo').value.trim();
         if(!edit)S.products.push(target);
         if(repl){repl.active=false;S.cart=S.cart.filter(function(l){return l.pid!==repl.id})}
         S.cart.forEach(function(l){if(l.pid===target.id){l.name=nm;l.price=price}});
@@ -1277,7 +1286,7 @@ function reportSheet(dayId,justClosed){
   var d=S.days.filter(function(x){return x.id===dayId})[0];if(!d)return;
   var txt=reportText(d),tel=(S.settings.patronTel||'').replace(/[^\d]/g,'');
   sheet('<h2>'+(justClosed?'Journée clôturée':'Point '+(d.closedAt?'du '+dstr(d.openedAt):'provisoire'))+'</h2><div class="card" style="white-space:pre-wrap;font-size:13px;max-height:42vh;overflow:auto;line-height:1.5">'+esc(txt.replace(/\*/g,''))+'</div>'+
-  (tel?'<button class="btn ok full" id="wa">Envoyer le point au patron (WhatsApp)</button>':'')+
+  (tel?'<button class="btn ok full" id="wa">Préparer l’envoi WhatsApp</button>':'')+(S.settings.patronEmail?'<button class="btn full" id="mail" style="margin-top:8px">Préparer l’e-mail du point</button>':'')+(S.settings.patronTelegram?'<button class="btn full" id="tg" style="margin-top:8px">Partager dans Telegram</button>':'')+
   '<div class="row" style="margin-top:8px"><button class="btn pri grow" id="img">Partager l\'image</button><button class="btn grow" id="tx">Partager le texte</button></div>'+
   (justClosed?'<button class="btn blue full" id="bk" style="margin-top:8px">Sauvegarde du jour</button><p class="muted small center">Envoyez-la à vous-même (WhatsApp ou e-mail) : elle permet de tout retrouver sur un autre téléphone.</p>':'')+
   (justClosed?'<button class="btn full" style="margin-top:8px" onclick="goodbye()">Terminer la journée et quitter</button>':'')+
@@ -1285,6 +1294,8 @@ function reportSheet(dayId,justClosed){
     sh.querySelector('#img').onclick=function(){drawReport(d).toBlob(function(b){shareFile(b,'MoApp_point_'+dstr(d.openedAt).replace(/\//g,'-')+'.png','image/png')},'image/png')};
     sh.querySelector('#tx').onclick=function(){shareText(txt)};
     var wa=sh.querySelector('#wa');if(wa)wa.onclick=function(){window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(txt),'_blank')};
+    var mail=sh.querySelector('#mail');if(mail)mail.onclick=function(){window.location.href='mailto:'+encodeURIComponent(S.settings.patronEmail)+'?subject='+encodeURIComponent('Point MoApp — '+dstr(d.openedAt))+'&body='+encodeURIComponent(txt)};
+    var tg=sh.querySelector('#tg');if(tg)tg.onclick=function(){window.open('https://t.me/share/url?url=&text='+encodeURIComponent(txt+'\nDestinataire prévu : '+S.settings.patronTelegram),'_blank')};
     var bk=sh.querySelector('#bk');if(bk)bk.onclick=exportBackup;
   });
 }
@@ -1570,7 +1581,7 @@ function cycleTheme(){var m=themeMode(),n=m==='auto'?'clair':(m==='clair'?'sombr
 function priceAllSheet(after,nopin){
   (nopin?function(f){f()}:function(f){askPin('Saisir les prix',f)})(function(){
     var ps=S.products.filter(function(p){return p.active}).sort(function(a,b){return (catOrder(a.cat)-catOrder(b.cat))||a.name.localeCompare(b.name)}),last='';
-    sheet('<h2>Tous les prix</h2><p class="muted small">Tapez le prix de vente de chaque produit, puis Enregistrer. Pour retirer un produit que vous ne vendez pas : Réglages → Gérer la carte.</p><div id="pl">'+ps.map(function(p){var h='';if(p.cat!==last){last=p.cat;h+='<div class="sec" style="margin:16px 0 4px"><h2 style="font-size:14px;color:var(--mut)">'+esc(catName(p.cat))+'</h2></div>'}return h+'<div class="row ln" style="padding:6px 0"><div style="width:34px;height:40px;display:flex;align-items:flex-end;justify-content:center;flex:none">'+art(p,38)+'</div><div class="grow" style="font-weight:600">'+esc(p.name)+'</div><input class="in n" style="width:120px;min-height:46px;text-align:right" inputmode="numeric" data-pid="'+p.id+'" data-ref="'+(p.ref||'')+'" value="'+(p.price||'')+'" placeholder="'+(p.ref?'conseillé '+p.ref:'0')+'"></div>'}).join('')+'</div>'+(ps.some(function(p){return p.ref&&!p.price})?'<button class="btn full refb" id="rfa" style="margin-top:14px">Remplir les cases vides avec les prix conseillés SOBEBRA</button><p class="muted small">Prix conseillés au détail du catalogue SOBEBRA (vérifiés le 29/11/2026). Vérifiez-les avant d\'enregistrer : votre prix peut être différent.</p>':'')+'<button class="btn pri full" id="ok" style="margin-top:16px">Enregistrer les prix</button>',function(sh){
+    sheet('<h2>Tous les prix</h2><p class="muted small">Tapez le prix de vente de chaque produit, puis Enregistrer. Pour retirer un produit que vous ne vendez pas : Réglages → Gérer la carte.</p><div id="pl">'+ps.map(function(p){var h='';if(p.cat!==last){last=p.cat;h+='<div class="sec" style="margin:16px 0 4px"><h2 style="font-size:14px;color:var(--mut)">'+esc(catName(p.cat))+'</h2></div>'}return h+'<div class="row ln" style="padding:6px 0"><div style="width:34px;height:40px;display:flex;align-items:flex-end;justify-content:center;flex:none">'+art(p,38)+'</div><div class="grow" style="font-weight:600">'+esc(p.name)+(p.ref?'<div class="muted small n" style="font-weight:500">réf. '+fmt(p.ref)+'</div>':'')+'</div><input class="in n" style="width:120px;min-height:46px;text-align:right" inputmode="numeric" data-pid="'+p.id+'" data-ref="'+(p.ref||'')+'" value="'+(p.price||'')+'" placeholder="'+(p.ref?'conseillé '+p.ref:'0')+'"></div>'}).join('')+'</div>'+(ps.some(function(p){return p.ref&&!p.price})?'<button class="btn full refb" id="rfa" style="margin-top:14px">Remplir les cases vides avec les prix conseillés SOBEBRA</button><p class="muted small">Prix conseillés au détail du catalogue SOBEBRA (vérifiés le 29/11/2026). Vérifiez-les avant d\'enregistrer : votre prix peut être différent.</p>':'')+'<button class="btn pri full" id="ok" style="margin-top:16px">Enregistrer les prix</button>',function(sh){
       var rfa=sh.querySelector('#rfa');if(rfa)rfa.onclick=function(){var n=0;sh.querySelectorAll('[data-ref]').forEach(function(i){if(!i.value&&i.getAttribute('data-ref')){i.value=i.getAttribute('data-ref');n++}});toast(n+' case(s) remplie(s) : vérifiez puis Enregistrer')};
       sh.querySelector('#ok').onclick=function(){var n=0;sh.querySelectorAll('[data-pid]').forEach(function(i){var p=prodById(i.getAttribute('data-pid')),v=num(i.value);if(p&&v!==p.price){p.price=v;n++;S.cart.forEach(function(l){if(l.pid===p.id)l.price=v})}});save();closeSheet();render();if(after)after();toast(n+' prix enregistré(s)')};
     });
@@ -1652,9 +1663,9 @@ function retireProd(p,after){
 }
 function catalogSheet(after){
   var byName={};S.products.forEach(function(p){byName[norm(p.name)]=p});
-  var h='<h2>Catalogue boissons SOBEBRA</h2><p class="muted small">Photos, formats et prix du catalogue SOBEBRA fourni. Cochez ce que vous vendez ; les prix restent modifiables (Tous les prix).</p>';
-  SOBEBRA.forEach(function(g,gi){
-    h+='<div class="kg"><div class="kgh"><img class="pk" src="cat/'+g[2]+'.jpg" alt=""><b>'+esc(g[0])+'</b></div><div class="kgf">'+g[4].map(function(f,fi){var ex=byName[norm(g[0]+' '+f[0])],on=ex&&ex.active;return '<label class="kfx'+(on?' dis':'')+'"><input type="checkbox" data-g="'+gi+'" data-f="'+fi+'" '+(on?'checked disabled':'checked')+'><span>'+esc(f[0])+'</span><small class="n">'+(on?'déjà sur la carte':fmt(f[1]))+'</small></label>'}).join('')+'</div></div>';
+  var h='<h2>Catalogue des boissons</h2><p class="muted small">Photos réelles, formats confirmés, prix de l\'établissement (référence SOBEBRA conservée à part). Chaque format garde son prix modifiable.</p>';
+  catalogueGroups().forEach(function(g,gi){
+    h+='<div class="kg"><div class="kgh">'+(g[2]?'<img class="pk" src="cat/t/'+g[2]+'.jpg" alt="">':'<span class="kgnp">Photo à fournir</span>')+'<b>'+esc(g[0])+'</b></div><div class="kgf">'+g[4].map(function(f,fi){var ex=byName[norm(g[0]+' '+f[0])],on=ex&&ex.active;return '<label class="kfx'+(on?' dis':'')+'"><input type="checkbox" data-g="'+gi+'" data-f="'+fi+'" '+(on?'checked disabled':'checked')+'><span>'+esc(f[0])+'</span><small class="n">'+(on?'déjà sur la carte':fmt((g[5]||'sobebra')==='sobebra'&&barPrice(g,f[0])!==null?barPrice(g,f[0]):f[1]))+'</small></label>'}).join('')+'</div></div>';
   });
   var olds=S.products.filter(function(p){return p.active&&!p.src&&!p.uses&&OLD_DRINKS.indexOf(p.name)>=0});
   if(olds.length)h+='<label class="row" style="margin:14px 0 4px"><input type="checkbox" id="ro" checked style="width:22px;height:22px"> <span class="grow small">Retirer les '+olds.length+' anciennes boissons d\'exemple jamais vendues ('+esc(olds.map(function(p){return p.name}).slice(0,4).join(', '))+(olds.length>4?'…':'')+')</span></label>';
@@ -1663,7 +1674,7 @@ function catalogSheet(after){
     sh.querySelector('#ok').onclick=function(){
       var n=0;
       sh.querySelectorAll('[data-g]').forEach(function(c){
-        if(!c.checked||c.disabled)return;var g=SOBEBRA[+c.getAttribute('data-g')],fi=+c.getAttribute('data-f'),f=g[4][fi],ex=byName[norm(g[0]+' '+f[0])];
+        if(!c.checked||c.disabled)return;var g=catalogueGroups()[+c.getAttribute('data-g')],fi=+c.getAttribute('data-f'),f=g[4][fi],ex=byName[norm(g[0]+' '+f[0])];
         if(!catById(g[1]))S.cats.push({id:g[1],name:g[1]==='biere'?'Bières':'Sodas',look:g[1]==='biere'?'bottle':'can'});
         if(ex){ex.active=true;ex.grp=g[0];ex.fmt=f[0];ex.ref=f[1];if(!ex.price)ex.price=f[1];if(!ex.photo)ex.photo='cat/'+g[2]+'.jpg';n++;return}
         S.products.push(sbProduct(g,+c.getAttribute('data-g'),f,fi));n++;
@@ -1697,6 +1708,11 @@ function periodStart(k){var d=curDay();if(k==='day')return d?d.openedAt:new Date
 function periodLabel(k){return k==='day'?(curDay()?'Journée en cours':'Aujourd\'hui'):(k==='week'?'7 derniers jours':'Depuis le début')}
 function periodChips(k,attr){return '<div class="chips">'+['day','week','all'].map(function(x){return '<button class="chip'+(k===x?' on':'')+'" '+attr+'="'+x+'">'+(x==='day'?'Aujourd\'hui':(x==='week'?'7 jours':'Tout'))+'</button>'}).join('')+'</div>'}
 function whenStr(ts){var t=new Date(ts),n=new Date();return (t.toDateString()===n.toDateString()?'':dstr(ts).slice(0,5)+' ')+hm(ts)}
+function prodUsed(pid){return S.ev.some(function(e){return e.pid===pid||(e.lines&&e.lines.some(function(l){return l.pid===pid}))})}
+function photoSheet(p){
+  var k=photoKey(p.photo);
+  sheet('<h2 style="margin-right:110px">'+esc(p.name)+'</h2><div class="pview"><img src="'+esc(p.photo)+'" alt="'+esc(p.name)+'"></div><p class="muted small">'+(k&&PHOTO_SRC[k]?'Source : '+esc(PHOTO_SRC[k]):'Photo ajoutée sur cet appareil')+'</p><button class="btn ghost full" onclick="closeSheet()">Fermer</button>');
+}
 function productSheet(pid){
   var p=prodById(pid);if(!p)return;
   var sh=sheet('<div id="pf"></div>');
@@ -1705,16 +1721,24 @@ function productSheet(pid){
     S.ev.forEach(function(e){if(e.type!=='remise')return;e.lines.forEach(function(l){if(l.pid!==pid)return;if(!e.void){qa+=l.qty;aa+=l.qty*l.price}if(e.ts>=from){sales.push({e:e,l:l});if(!e.void){q+=l.qty;amt+=l.qty*l.price}}})});
     sales.reverse();var th=p.track?theo(pid):null,by={};
     sales.forEach(function(x){if(x.e.void)return;var n=x.e.staffName||'?';by[n]=(by[n]||0)+x.l.qty});
-    var h='<div class="pfh"><div class="pfa">'+art(p,110)+'</div><div class="grow"><span class="tag a">'+esc(catName(p.cat))+'</span>'+(p.fmt?' <span class="tag b">'+esc(p.fmt)+'</span>':'')+'<h2 style="margin:8px 0 2px">'+esc(p.name)+'</h2><div class="pfp n">'+(p.price?fmt(p.price):'<span class="pos">Prix à saisir</span>')+'</div>'+(p.active?'':'<span class="tag r">Retiré de la carte</span>')+'</div></div>';
+    var h='<div class="pfh"><div class="pfa'+(p.photo?' zoomable':'')+'" id="pzoom">'+art(p,110)+'</div><div class="grow"><span class="tag a">'+esc(catName(p.cat))+'</span>'+(p.fmt?' <span class="tag b">'+esc(p.fmt)+'</span>':'')+'<h2 style="margin:8px 0 2px">'+esc(p.name)+'</h2><div class="pfp n">'+(p.price?fmt(p.price):'<span class="pos">Prix à saisir</span>')+'</div>'+(p.ref?'<div class="muted small">Prix de référence SOBEBRA : <b class="n">'+fmt(p.ref)+'</b>'+(p.ref!==p.price&&p.price?' · prix de l\'établissement différent':'')+'</div>':'')+(!p.photo?'<div class="small pos" style="margin-top:4px">Photo à fournir : Modifier → Prendre une photo</div>':'')+''+(p.active?'':'<span class="tag r">Retiré de la carte</span>')+'</div></div>';
+    var sib=p.grp?S.products.filter(function(x){return x!==p&&x.grp===p.grp&&x.cat===p.cat}).sort(fmtSort):[];
+    if(sib.length)h+='<div class="sec"><h2 style="font-size:15px">Autres formats</h2></div><div class="chips" style="flex-wrap:wrap">'+sib.map(function(x){return '<button class="chip'+(x.active?'':' off')+'" data-sib="'+x.id+'">'+esc(x.fmt||x.name)+' · '+(x.price?fmt(x.price):'prix ?')+(x.active?'':' · retiré')+'</button>'}).join('')+'</div>';
     h+=periodChips(pfPeriod,'data-pp');
     h+='<div class="kpis"><div class="kpi"><div class="l">Vendus · '+periodLabel(pfPeriod).toLowerCase()+'</div><div class="v n">'+q+'</div></div><div class="kpi"><div class="l">Montant</div><div class="v n gold">'+fmt(amt)+'</div></div><div class="kpi"><div class="l">Total depuis le début</div><div class="v n">'+qa+' · '+fmt(aa)+'</div></div><div class="kpi"><div class="l">Stock théorique</div><div class="v n">'+(th?(th.counted?th.t:'non compté'):'non suivi')+'</div></div></div>';
     var bk=Object.keys(by).sort(function(a,b){return by[b]-by[a]});
     if(bk.length)h+='<div class="sec"><h2 style="font-size:15px">Qui l\'a vendu</h2></div><div class="chips" style="flex-wrap:wrap">'+bk.map(function(n){return '<span class="chip" style="cursor:default">'+esc(n)+' · '+by[n]+'</span>'}).join('')+'</div>';
     h+='<div class="sec"><h2 style="font-size:15px">Historique des ventes</h2><span class="muted small">'+sales.length+'</span></div>';
     h+=sales.length?'<div class="card list" style="padding:4px 14px">'+sales.slice(0,150).map(function(x){return '<button class="it hrow'+(x.e.void?' void':'')+'" data-inv="'+x.e.id+'"><div class="t n">'+whenStr(x.e.ts)+'</div><div class="grow x"><b>'+esc(x.e.staffName||'?')+'</b> · '+x.l.qty+' × '+fmt(x.l.price)+(x.e.table?' · T'+x.e.table:'')+'<div class="muted small">Facture '+noStr(x.e.no)+(x.e.void?' · annulée':'')+'</div></div><b class="n">'+fmt(x.l.qty*x.l.price)+'</b></button>'}).join('')+'</div>':'<div class="empty">Aucune vente sur cette période</div>';
-    h+='<div class="mgrid" style="margin-top:14px">'+(p.active?'<button class="btn pri" id="pa">Ajouter à la commande</button>':'')+'<button class="btn" id="pe">Modifier</button>'+(p.active?'<button class="btn" id="pfx">＋ Autre format</button><button class="btn" id="prp">Remplacer</button><button class="btn bad" id="pd">Retirer</button>':'<button class="btn" id="pu">Remettre sur la carte</button>')+'</div><button class="btn ghost full" style="margin-top:8px" onclick="closeSheet()">Fermer</button>';
+    h+='<div class="mgrid" style="margin-top:14px">'+(p.active?'<button class="btn pri" id="pa">Ajouter à la commande</button>':'')+'<button class="btn" id="pe">Modifier</button>'+(p.active?'<button class="btn" id="pfx">＋ Autre format</button><button class="btn" id="prp">Remplacer</button><button class="btn bad" id="pd">Retirer</button>'+(prodUsed(p.id)?'':'<button class="btn bad" id="pdel">Supprimer</button>')+'':'<button class="btn" id="pu">Remettre sur la carte</button>')+'</div><button class="btn ghost full" style="margin-top:8px" onclick="closeSheet()">Fermer</button>';
     sh.querySelector('#pf').innerHTML=h;
     sh.querySelectorAll('[data-pp]').forEach(function(b){b.onclick=function(){pfPeriod=b.getAttribute('data-pp');draw()}});
+    sh.querySelectorAll('[data-sib]').forEach(function(b){b.onclick=function(){productSheet(b.getAttribute('data-sib'))}});
+    var pz=sh.querySelector('#pzoom');if(pz&&p.photo)pz.onclick=function(){photoSheet(p)};
+    var dl=sh.querySelector('#pdel');if(dl)dl.onclick=function(){askPin('Supprimer un produit',function(){
+      if(prodUsed(p.id)){toast('Ce produit figure dans des ventes ou du stock : utilisez « Retirer » pour garder l\'historique');return}
+      sheet('<h2>Supprimer « '+esc(p.name)+' » ?</h2><p class="muted small">Ce produit n\'a jamais été vendu ni compté : il sera supprimé de la carte.</p><div class="row"><button class="btn grow" onclick="closeSheet()">Annuler</button><button class="btn bad grow" id="y">Supprimer</button></div>',function(s2){s2.querySelector('#y').onclick=function(){S.products=S.products.filter(function(x){return x!==p});S.cart=S.cart.filter(function(l){return l.pid!==p.id});save();closeAll();render();toast('Produit supprimé')}});
+    })};
     sh.querySelectorAll('[data-inv]').forEach(function(b){b.onclick=function(){invoiceSheet(b.getAttribute('data-inv'))}});
     var a=sh.querySelector('#pa');if(a)a.onclick=function(){closeAll();if(S.ui.tab!=='vente')go('vente');tapProd(pid)};
     sh.querySelector('#pe').onclick=function(){askPin('Modifier un produit',function(){newProdSheet(p,null,function(){draw()})})};
@@ -1992,6 +2016,8 @@ function vPlus(){
   }
   h+='<div class="card"><label class="lb" style="margin-top:0">Nom de l\'établissement (factures et points)</label><input class="in" id="bar" value="'+esc(S.settings.bar)+'" placeholder="ex : Bar Le Rendez-vous">'+
   '<label class="lb">WhatsApp du destinataire du point (ex : 22997000000)</label><input class="in" id="tel" inputmode="tel" value="'+esc(S.settings.patronTel)+'" placeholder="indicatif + numéro">'+
+  '<label class="lb">E-mail du destinataire</label><input class="in" id="email" type="email" value="'+esc(S.settings.patronEmail||'')+'" placeholder="adresse@exemple.com">'+
+  '<label class="lb">Nom du compte Telegram (facultatif)</label><input class="in" id="telegram" value="'+esc(S.settings.patronTelegram||'')+'" placeholder="@nomducompte">'+
   '<label class="lb">Alerte ardoise non soldée après (minutes)</label><input class="in" id="am" inputmode="numeric" value="'+S.settings.alertMin+'">'+
   '<label class="lb">Accroche de l\'écran d\'accueil</label><input class="in" id="tgl" maxlength="70" value="'+esc(S.settings.tagline||'')+'" placeholder="'+esc(TAGLINE)+'">'+
   '<label class="row" style="margin:14px 0 4px"><input type="checkbox" id="spl" '+(S.settings.splash===false?'':'checked')+' style="width:22px;height:22px"> <span class="grow">Afficher l\'écran d\'accueil à l\'ouverture</span></label>'+
@@ -2027,7 +2053,7 @@ function vDev(){
 }
 function doInstall(){if(!deferredPrompt)return;deferredPrompt.prompt();deferredPrompt.userChoice.then(function(){deferredPrompt=null;render()})}
 function setInvPhotos(v){askPin('Photos sur les factures',function(){S.settings.invPhotos=!!v;save();toast(v?'Photos affichées sur les factures':'Photos retirées des factures')});render()}
-function saveSettings(){askPin('Modifier les réglages',function(){S.settings.bar=$('bar').value.trim();S.settings.patronTel=$('tel').value.trim();S.settings.alertMin=Math.max(5,num($('am').value)||30);S.settings.tablesOn=$('tbon').checked;S.settings.tagline=$('tgl').value.trim().slice(0,70);S.settings.splash=$('spl').checked;S.settings.tables=Math.min(60,Math.max(1,num($('tbn').value)||12));save();render();toast('Réglages enregistrés')})}
+function saveSettings(){askPin('Modifier les réglages',function(){S.settings.bar=$('bar').value.trim();S.settings.patronTel=$('tel').value.trim();S.settings.patronEmail=$('email').value.trim();S.settings.patronTelegram=$('telegram').value.trim();S.settings.alertMin=Math.max(5,num($('am').value)||30);S.settings.tablesOn=$('tbon').checked;S.settings.tagline=$('tgl').value.trim().slice(0,70);S.settings.splash=$('spl').checked;S.settings.tables=Math.min(60,Math.max(1,num($('tbn').value)||12));save();render();toast('Réglages enregistrés')})}
 function pinSheet(){
   askPin('Changer le code',function(){
     sheet('<h2>Code gérante</h2><label class="lb">Nouveau code (4 chiffres minimum)</label><input class="in big" id="p1" type="password" inputmode="numeric"><label class="lb">Confirmer</label><input class="in big" id="p2" type="password" inputmode="numeric"><button class="btn pri full" id="ok" style="margin-top:14px">Enregistrer</button>'+(S.settings.pin?'<button class="btn bad full" id="rm" style="margin-top:8px">Supprimer le code</button>':''),function(sh){
@@ -2110,7 +2136,7 @@ function capture(){
   });
 }
 /* ================= accueil et au revoir ================= */
-var TAGLINE='Chaque vente comptée, chaque franc retrouvé.';
+var TAGLINE='Chaque vente compte. Chaque franc est retrouvé.';
 function tagline(){return (S.settings&&S.settings.tagline)||TAGLINE}
 function brandHtml(){return '<div class="sp-mark">M<i>\'</i></div><div class="sp-logo">Mo<i>\'</i>App</div>'}
 function splash(){

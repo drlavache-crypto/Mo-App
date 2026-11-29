@@ -1,4 +1,4 @@
-MoApp v4.0.1 — catalogue SOBEBRA par format, factures Payée / À encaisser, accueil, horloge, capture, gérante et photos (compatible iPad iOS 12)
+MoApp v4.1.0 — mise en service : catalogue final, prix imposés + référence, photos auditées (compatible iPad iOS 12)
 =============================
 Caisse de bar hors ligne : ventes, factures numérotées et scellées, boucle Gérante → Serveuse → Client → Serveuse → Gérante,
 stock, point du soir au patron, dictée vocale optionnelle. Android, iPhone, iPad, PC (Chrome / Edge / Safari).
@@ -37,3 +37,7 @@ V4 (29/11/2026)
   Personnel : rôle Gérante, photos, option « Photos sur les factures numériques ».
   Capture : bibliothèque html2canvas 1.4.1 (licence MIT, lib/LICENCE-html2canvas.txt).
 TESTS : node tests/test_memoire.js (24) et node tests/test_v4.js (69).
+
+V4.1.0 (29/11/2026) : base maquette 4.0.3 sans Hagbè. Documents dans docs/ (PRIX, SOURCES_PHOTOS, TESTS, BRIEF_REVISE, POINTS_A_VALIDER).
+  Photos : cat/ (affichage ≤ 1200 px), cat/t/ (vignettes ≤ 360 px), originaux dans photos-sources/.
+TESTS : test_memoire (24), test_v4 (69), test_final (prix, photos, Hagbè, 8 appareils émulés, mise à jour).

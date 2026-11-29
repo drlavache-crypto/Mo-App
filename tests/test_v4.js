@@ -27,7 +27,7 @@ async function shot(page, name) { if (SHOTS) await page.screenshot({ path: SHOTS
   console.log('\n[1] Écran d\'accueil');
   await boot(page, true);
   ok(await page.$('#splash'), 'écran d\'accueil affiché à l\'ouverture');
-  ok(/Chaque vente comptée, chaque franc retrouvé\./.test(await page.textContent('#splash')), 'accroche par défaut affichée');
+  ok(/Chaque vente compte\. Chaque franc est retrouvé\./.test(await page.textContent('#splash')), 'accroche par défaut affichée');
   await shot(page, '01_accueil');
   await page.waitForFunction(() => !document.getElementById('splash'), null, { timeout: 3000 });
   ok(true, 'l\'écran d\'accueil s\'efface seul en moins de 2 s');
@@ -42,14 +42,14 @@ async function shot(page, name) { if (SHOTS) await page.screenshot({ path: SHOTS
       cats: S.cats.map(c => c.name).join(','), ben: sb.filter(p => p.grp === 'La Béninoise').map(p => p.fmt + ':' + p.ref).join(' '),
       gui: sb.filter(p => p.grp === 'Guinness').map(p => p.fmt).join(','), eku: sb.filter(p => p.grp === 'Eku Bavaria').map(p => p.fmt).join(',') };
   });
-  ok(cat.n === 35 && cat.grp === 17, '17 boissons, 35 formats (' + cat.n + ')');
-  ok(cat.prices === 35, 'les 35 formats ont le prix du catalogue fourni');
-  ok(await page.evaluate(() => S.products.filter(p => p.src === 'sobebra').every(p => p.price === p.ref)), 'prix de vente = prix du catalogue, format par format');
+  ok(cat.n === 34 && cat.grp === 16, 'SOBEBRA actif : 16 boissons, 34 formats, Hagbè retiré (' + cat.n + ')');
+  ok(cat.prices === 34, 'les 34 formats SOBEBRA ont un prix de vente');
+  ok(await page.evaluate(() => S.products.filter(p => p.src === 'sobebra').every(p => p.ref > 0)), 'prix de référence SOBEBRA conservé pour chaque format');
   ok(cat.eau === 0, 'aucune boisson hors catalogue (eaux retirées)');
   ok(cat.ben === '33 cl:350 65 cl:600 Canette 33 cl:500', 'La Béninoise : 33 cl, 65 cl, canette 33 cl');
   ok(cat.gui === '33 cl' && cat.eku === '33 cl', 'Guinness et Eku : un seul format (33 cl), pas de format supposé');
   const imgs = await page.evaluate(() => Promise.all(SOBEBRA.map(g => new Promise(r => { var i = new Image(); i.onload = () => r(i.naturalWidth > 0); i.onerror = () => r(false); i.src = 'cat/' + g[2] + '.jpg'; }))));
-  ok(imgs.every(Boolean), '17 photos produit chargées');
+  ok(imgs.every(Boolean), '16 photos SOBEBRA chargées');
   const benTile = page.locator('.tile[data-grp^="la beninoise|"]').first();
   ok(/3 formats/.test(await benTile.textContent()), 'tuile La Béninoise regroupée : « 3 formats »');
   await shot(page, '02_vente_catalogue');
@@ -230,7 +230,7 @@ async function shot(page, name) { if (SHOTS) await page.screenshot({ path: SHOTS
   await page.waitForFunction(() => window.BOOTED === 2 || window.BOOTED === true);
   await page.waitForFunction(() => !document.getElementById('splash'), null, { timeout: 5000 });
   const fac = await page.evaluate(() => ({ g800: S.products.filter(p => p.name === 'Guinness 33 cl')[0].price, pin: S.settings.pin, w: S.settings.welcomed, tg: S.settings.tagline, ev: S.ev.length, pr: S.products.filter(p => p.price).length, n: S.products.length }));
-  ok(!fac.w && fac.tg === '' && fac.ev === 0 && fac.pr === 35 && fac.pin === '' && fac.g800 === 700, 'état d\'usine : premier lancement, réglages vierges, prix du catalogue d\'origine');
+  ok(!fac.w && fac.tg === '' && fac.ev === 0 && fac.pr === 41 && fac.pin === '' && fac.g800 === 700, 'état d\'usine : premier lancement, réglages vierges, prix du catalogue d\'origine');
   ok(await last(page).locator('#skip').count() === 1, 'écran de bienvenue du premier jour');
   await boot(page);
   ok(await page.evaluate(() => S.ev.length === 0 && !S.settings.welcomed), 'rechargement : aucune ancienne donnée ne revient');
@@ -251,7 +251,7 @@ async function shot(page, name) { if (SHOTS) await page.screenshot({ path: SHOTS
   await page.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: 10000 }).catch(() => {});
   await sleep(1500);
   const cached = await page.evaluate(async () => { var c = await caches.open('moapp-v' + VERSION); var ks = (await c.keys()).map(r => r.url); return { cat: ks.filter(u => /\/cat\//.test(u)).length, lib: ks.some(u => /html2canvas/.test(u)) } });
-  ok(cached.cat === 17 && cached.lib, 'cache : 17 photos + module de capture (' + cached.cat + ')');
+  ok(cached.cat === 48 && cached.lib, 'cache : 24 photos × 2 tailles + module de capture (' + cached.cat + ')');
   await ctx.setOffline(true);
   await page.reload(); await page.waitForFunction(() => window.BOOTED === 2, null, { timeout: 8000 });
   const off = await page.evaluate(() => new Promise(r => { var i = new Image(); i.onload = () => r(true); i.onerror = () => r(false); i.src = 'cat/guinness.jpg'; }));

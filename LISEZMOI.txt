@@ -1,4 +1,4 @@
-MoApp v3.2.0 — carte personnalisable, fiches, clôture par personne (compatible iPad iOS 12)
+MoApp v3.3.0 — mémoire fiable (deux copies numérotées, la plus récente gagne), jauge Mémoire (compatible iPad iOS 12)
 =============================
 Caisse de bar hors ligne : ventes, factures numérotées et scellées, boucle Gérante → Serveuse → Client → Serveuse → Gérante,
 stock, point du soir au patron, dictée vocale optionnelle. Android, iPhone, iPad, PC (Chrome / Edge / Safari).
@@ -22,3 +22,8 @@ ESPACE TECHNIQUE : Réglages → « • • • » en bas → 3 tapotements rapi
 
 LICENCE À SURVEILLER : le modèle vocal français actuel est « usage non commercial ». Avant toute VENTE de MoApp,
 remplacer voice/model.part* par un modèle sous licence commerciale (ex. vosk-model-small-fr-0.22, à vérifier).
+
+MÉMOIRE (v3.3) : chaque enregistrement est numéroté et écrit à deux endroits (mémoire rapide + grande mémoire).
+  Au démarrage, la copie la plus récente gagne. Si la mémoire rapide (~5 Mo) est pleine, la grande mémoire prend le relais
+  sans perte. Jauge visible dans Réglages → Mémoire. Faites un transfert régulièrement (espace technique).
+TESTS : node tests/test_memoire.js (Playwright + Chrome, appli servie sur http://127.0.0.1:8765/).

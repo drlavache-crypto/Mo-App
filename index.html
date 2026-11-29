@@ -346,7 +346,7 @@ h2{letter-spacing:-.3px}
 <script>
 'use strict';
 (function(){try{var f=document.createElement('div');f.style.display='flex';f.style.flexDirection='column';f.style.rowGap='1px';f.appendChild(document.createElement('div'));f.appendChild(document.createElement('div'));document.documentElement.appendChild(f);var ok=f.scrollHeight===1;f.parentNode.removeChild(f);if(!ok)document.documentElement.className+=' nofg'}catch(e){}})();
-var VERSION='3.2.0';
+var VERSION='3.3.0';
 var KEY='moapp.v1';
 var DEFCATS=[{id:'biere',name:'Bières',look:'bottle'},{id:'sucrerie',name:'Sucreries',look:'can'},{id:'eau',name:'Eaux',look:'water'},{id:'plat',name:'Plats',look:'plate'},{id:'autre',name:'Autres',look:'glass'}];
 var LOOKS=[['bottle','Bouteille'],['can','Canette'],['water','Eau'],['plate','Assiette'],['glass','Verre'],['flacon','Flacon'],['service','Prestation'],['bag','Article']];
@@ -399,18 +399,49 @@ function migrate(s){
   return s;
 }
 function loadLS(){try{var r=localStorage.getItem(KEY);if(r)return migrate(JSON.parse(r))}catch(e){}return null}
-var S=loadLS()||fresh();
-/* double stockage : localStorage + IndexedDB (copie de secours) */
-var IDB=null;
-function idbOpen(cb){try{var rq=indexedDB.open('moapp',1);rq.onupgradeneeded=function(){rq.result.createObjectStore('kv')};rq.onsuccess=function(){IDB=rq.result;cb&&cb()};rq.onerror=function(){cb&&cb()}}catch(e){cb&&cb()}}
-function idbPut(v){if(!IDB)return;try{IDB.transaction('kv','readwrite').objectStore('kv').put(v,'state')}catch(e){}}
-function idbGet(cb){if(!IDB)return cb(null);try{var r=IDB.transaction('kv').objectStore('kv').get('state');r.onsuccess=function(){cb(r.result||null)};r.onerror=function(){cb(null)}}catch(e){cb(null)}}
-var idbT;
-function save(){
-  var j=JSON.stringify(S);
-  try{localStorage.setItem(KEY,j)}catch(e){toast('Mémoire presque pleine : faites un transfert et retirez des photos.')}
-  clearTimeout(idbT);idbT=setTimeout(function(){idbPut(j)},300);
+var LSINIT=loadLS();
+var S=LSINIT||fresh();
+var BIG=false;try{BIG=localStorage.getItem(KEY+'.big')==='1'}catch(e){}
+/* ===== mémoire v3.3 : deux copies numérotées, la plus récente gagne =====
+   - chaque enregistrement porte un numéro d'écriture croissant (S.wn) ;
+   - copie A : localStorage (rapide, ~5 Mo max) ; copie B : IndexedDB (grande capacité) ;
+   - si la copie A est pleine, la copie B est écrite tout de suite, puis A est libérée ;
+   - au démarrage, on lit les deux et on garde celle qui a le plus grand numéro. */
+var IDB=null,WN=0,LSOFF=false,BOOTED=false,DIRTY=false,LASTLEN=0,idbT=null,pendJ=null,IDBFAIL=false;
+function wnOf(s){return s&&s.wn?s.wn:0}
+function idbOpen(cb){var done=false;function fin(){if(done)return;done=true;cb&&cb()}
+  try{var rq=indexedDB.open('moapp',1);rq.onupgradeneeded=function(){rq.result.createObjectStore('kv')};rq.onsuccess=function(){IDB=rq.result;fin()};rq.onerror=fin;rq.onblocked=fin}catch(e){fin()}}
+function idbPut(v,cb){if(!IDB){IDBFAIL=true;if(cb)cb(false);return}
+  try{var tx=IDB.transaction('kv','readwrite');tx.oncomplete=function(){IDBFAIL=false;if(cb)cb(true)};tx.onerror=tx.onabort=function(){IDBFAIL=true;if(cb)cb(false)};tx.objectStore('kv').put(v,'state')}catch(e){IDBFAIL=true;if(cb)cb(false)}}
+function idbGet(cb){if(!IDB)return cb(null,true);try{var r=IDB.transaction('kv').objectStore('kv').get('state');r.onsuccess=function(){cb(r.result||null,false)};r.onerror=function(){cb(null,true)}}catch(e){cb(null,true)}}
+function memMo(){return LASTLEN/1048576}
+function memHtml(){
+  var mo=memMo(),pc=Math.min(100,Math.round(mo/50*100)),lb=S.settings.lastBackup,col=mo<20?'var(--em)':(mo<35?'var(--gold)':'var(--red)');
+  var st=LSOFF?'Grande mémoire seule (la mémoire rapide est pleine)':(IDBFAIL?'Mémoire rapide seule (grande mémoire indisponible)':'Deux copies à jour sur cet appareil');
+  return '<div class="card"><b>Mémoire</b><div style="height:10px;border-radius:99px;background:var(--s3);margin:10px 0 8px;overflow:hidden"><div style="height:10px;width:'+Math.max(2,pc)+'%;background:'+col+'"></div></div>'+
+    '<div class="small">Utilisée : <b class="n">'+(mo<0.1?'< 0,1':mo.toFixed(1).replace('.',','))+' Mo</b> sur ~50 Mo · '+esc(st)+'</div>'+
+    '<div class="small muted" style="margin-top:4px">Dernier transfert : '+(lb?dstr(lb)+' '+hm(lb):'jamais')+(mo>=20?' · <span class="pos">pensez à faire un transfert</span>':'')+'</div></div>';
 }
+function memNag(){if(memMo()>=35)toast('Mémoire bien remplie ('+memMo().toFixed(0)+' Mo) : faites un transfert.')}
+function idbFlush(){if(pendJ==null)return;clearTimeout(idbT);var j=pendJ;pendJ=null;idbPut(j)}
+function save(){
+  if(!BOOTED)return;
+  WN=Math.max(WN,wnOf(S))+1;S.wn=WN;
+  var j=JSON.stringify(S);LASTLEN=j.length;
+  if(BOOTED===2)DIRTY=true;
+  if(!LSOFF){try{localStorage.setItem(KEY,j)}catch(e){lsFull(j);return}
+    if(BIG){try{localStorage.removeItem(KEY+'.big')}catch(e){}BIG=false}}
+  pendJ=j;clearTimeout(idbT);idbT=setTimeout(idbFlush,300);
+}
+function lsFull(j){
+  clearTimeout(idbT);pendJ=null;
+  idbPut(j,function(ok){
+    if(ok){LSOFF=true;BIG=true;try{localStorage.removeItem(KEY);localStorage.setItem(KEY+'.big','1')}catch(e){}toast('Mémoire rapide pleine : la grande mémoire prend le relais. Faites un transfert par précaution.')}
+    else toast('ATTENTION : mémoire pleine, la dernière opération n\'a pas pu être enregistrée. Faites un transfert tout de suite (Réglages).');
+  });
+}
+window.addEventListener('pagehide',idbFlush);
+document.addEventListener('visibilitychange',function(){if(document.hidden)idbFlush()});
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 
 function curDay(){for(var i=S.days.length-1;i>=0;i--)if(!S.days[i].closedAt)return S.days[i];return null}
@@ -1666,6 +1697,7 @@ function vPlus(){
   h+='<div class="sec"><h2>Carte</h2><span class="muted small">'+nAct+' produits · '+S.cats.length+' catégories</span></div><div class="card"><div class="row"><div class="grow small muted">'+(nMiss?'<span class="pos">'+nMiss+' produit(s) sans prix</span>':'Tous les prix sont saisis')+(nOff?' · '+nOff+' retiré(s)':'')+'</div></div><div class="mgrid" style="margin-top:12px"><button class="btn pri" onclick="manageMenu()">Gérer la carte</button><button class="btn" onclick="priceAllSheet()">Tous les prix</button><button class="btn" onclick="catSheet()">Catégories</button><button class="btn" onclick="askPin(\'Ajouter un produit\',function(){newProdSheet()})">＋ Produit</button></div></div>';
   h+='<div class="sec"><h2>Apparence</h2></div><div class="card"><div class="muted small" style="margin-bottom:10px">Couleur de l\'appli (thème clair)</div><div class="swatches">'+[['emeraude','Émeraude'],['rose','Rose poudré'],['prune','Prune']].map(function(a){return '<button class="sw'+((S.settings.accent||'emeraude')===a[0]?' on':'')+'" data-acc="'+a[0]+'" onclick="setAccent(\''+a[0]+'\')"><i class="sw-'+a[0]+'"></i>'+a[1]+'</button>'}).join('')+'</div><div class="muted small" style="margin:14px 0 8px">Thème</div><div class="seg">'+[['auto','Automatique'],['clair','Clair'],['sombre','Sombre']].map(function(t){return '<button class="'+(themeMode()===t[0]?'on':'')+'" onclick="S.settings.theme=\''+t[0]+'\';save();applyTheme();render()">'+t[1]+'</button>'}).join('')+'</div></div>';
   h+=voiceSettingsHtml();
+  h+=memHtml();
   h+='<button class="dots" id="dots" onclick="dotTap()">• • •</button><p class="muted small center" style="margin-top:0">MoApp v'+VERSION+' · fonctionne hors ligne</p>';
   return h;
 }
@@ -1674,7 +1706,7 @@ function dotTap(){
   if(dotTaps.length>=3){dotTaps=[];askPin('Espace technique',function(){devOpen=true;render();window.scrollTo(0,0)},true)}
 }
 function vDev(){
-  var v=verifyChain(),lb=S.settings.lastBackup,size=0;try{size=(localStorage.getItem(KEY)||'').length}catch(e){}
+  var v=verifyChain(),lb=S.settings.lastBackup,size=LASTLEN;
   var h='<div class="sec"><h2>Espace technique</h2><a onclick="devOpen=false;render()">Fermer</a></div>';
   h+='<div class="card devh"><b>Mémoire &amp; transfert</b><p class="small muted">Toutes les données vivent sur ce téléphone, enregistrées à deux endroits. Pour changer de téléphone : créez un fichier de transfert, envoyez-le-vous (WhatsApp, e-mail, Drive), puis restaurez-le sur le nouveau téléphone.</p><div class="small">Dernier transfert : <b>'+(lb?dstr(lb)+' '+hm(lb):'jamais')+'</b> · Taille : <b class="n">'+Math.round(size/1024)+' Ko</b></div>'+
   '<button class="btn pri full" style="margin-top:12px" onclick="exportBackup()">Créer un fichier de transfert</button><label class="btn full" style="margin-top:8px">Restaurer un fichier de transfert<input type="file" accept="application/json,.json" class="hidden" onchange="if(this.files[0])importBackup(this.files[0])"></label><button class="btn full" style="margin-top:8px" onclick="exportCopy()">Copier le transfert (texte)</button><button class="btn full" style="margin-top:8px" onclick="pasteImport()">Coller un transfert (texte)</button></div>';
@@ -1722,14 +1754,43 @@ function welcome(){
 }
 
 /* ================= démarrage ================= */
+var BOOTT=null,BOOTWN=0;
+function boot(pick,fromIdb,idS){
+  if(BOOTED)return;
+  clearTimeout(BOOTT);
+  S=pick||fresh();BOOTWN=wnOf(pick);WN=Math.max(wnOf(LSINIT),wnOf(idS));BOOTED=true;
+  if(S.ui.tab==='plus')S.ui.tab='vente';
+  applyTheme();render();welcome();
+  if(pick)save();
+  BOOTED=2;
+  if(fromIdb&&LSINIT)toast('Données les plus récentes récupérées');
+  memNag();
+}
 idbOpen(function(){
-  var had=false;try{had=!!localStorage.getItem(KEY)}catch(e){}
-  if(!had){idbGet(function(j){if(j){try{var s=migrate(JSON.parse(j));if(s){S=s;save();render();toast('Données récupérées depuis la copie de secours')}}catch(e){}}})}
-  else save();
+  idbGet(function(j,err){
+    var idS=null;try{if(j)idS=migrate(JSON.parse(j))}catch(e){idS=null}
+    if(!BOOTED&&!LSINIT&&BIG&&!idS){clearTimeout(BOOTT);memWait();return}
+    if(BOOTED){
+      /* arrivée tardive : si rien n'a été saisi depuis, on adopte la copie la plus récente */
+      if(idS&&wnOf(idS)>BOOTWN&&!DIRTY){S=idS;WN=Math.max(WN,wnOf(idS));save();closeAll();render();toast('Données les plus récentes récupérées')}
+      else WN=Math.max(WN,wnOf(idS));
+      return;
+    }
+    if(idS&&(!LSINIT||wnOf(idS)>wnOf(LSINIT)))boot(idS,true,idS);else boot(LSINIT,false,idS);
+  });
 });
-if(S.ui.tab==='plus')S.ui.tab='vente';
-applyTheme();render();welcome();setInterval(applyTheme,60000);
-setInterval(function(){renderTabs();if(S.ui.tab==='ardoises'&&!sheetStack.length)render()},30000);
+/* secours si la grande mémoire tarde */
+BOOTT=setTimeout(function bootWait(){
+  if(BOOTED)return;
+  if(LSINIT||!BIG){boot(LSINIT,false,null);return}
+  memWait();
+},4000);
+function memWait(){
+  /* les données ne sont QUE dans la grande mémoire : surtout ne pas démarrer à vide */
+  $('main').innerHTML='<div class="card" style="margin-top:20px"><b>Ouverture de la mémoire…</b><p class="small muted">Ne saisissez rien. Si ce message reste affiché, fermez complètement MoApp puis rouvrez-la.</p><button class="btn pri full" style="margin-top:12px" onclick="location.reload()">Réessayer</button></div>';
+}
+setInterval(applyTheme,60000);
+setInterval(function(){if(!BOOTED)return;renderTabs();if(S.ui.tab==='ardoises'&&!sheetStack.length)render()},30000);
 var rzT,wasWide=isWide();window.addEventListener('resize',function(){clearTimeout(rzT);rzT=setTimeout(function(){if(isWide()!==wasWide){wasWide=isWide();render()}},150)});
 document.addEventListener('visibilitychange',function(){if(!document.hidden){renderTabs();renderHeader()}});
 if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
